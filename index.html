@@ -16,7 +16,6 @@ OPEN:
 - Preview form: form#preview-form in section #navrh. data-endpoint is empty, so nothing is sent yet; index.js says so to the visitor.
 - Footer has no IČO, e-mail or privacy link; none is known yet.
 - English version: en/index.html. Text, price and term changes go into both files.
-- hreflang links are relative; search engines need full URLs, so add the domain once it is known.
 - Rebuild CSS after changing classes: npx tailwindcss@3.4.4 -c tailwind.config.js -i css/tailwind.css -o css/tailwind-build.css --minify
 -->
 <html lang="cs">
@@ -28,7 +27,9 @@ OPEN:
             name="description"
             content="Web, profily ve vyhledávání, materiál ke stažení, online rezervace a připomínky. Lidé vás najdou, objednají se a přijdou. Cena je pevná."
         />
-        <link rel="alternate" hreflang="en" href="./en/index.html" />
+        <link rel="canonical" href="https://mentornado.cz/" />
+        <link rel="alternate" hreflang="cs" href="https://mentornado.cz/" />
+        <link rel="alternate" hreflang="en" href="https://mentornado.cz/en/" />
         <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
 
         <meta property="og:title" content="Web a systém na získávání klientů pro terapeuty, kouče a mentory | MentorNádo" />
@@ -36,6 +37,7 @@ OPEN:
             property="og:description"
             content="Web, profily ve vyhledávání, materiál ke stažení, online rezervace a připomínky. Lidé vás najdou, objednají se a přijdou. Cena je pevná."
         />
+        <meta property="og:url" content="https://mentornado.cz/" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="cs_CZ" />
 
@@ -77,8 +79,8 @@ OPEN:
         <header
             class="tw-absolute tw-top-0 tw-z-20 tw-flex tw-h-[3.75rem] tw-w-full tw-place-items-center tw-px-[5%] tw-text-black"
         >
-            <a class="wordmark" href="#" aria-label="MentorNádo, na začátek stránky">
-                <img src="./assets/logo.svg" alt="" width="877" height="186" />
+            <a class="wordmark" href="#" aria-label="Mentornádo, na začátek stránky">
+                <img src="./assets/logo.svg" alt="" width="860" height="186" />
             </a>
             <nav
                 class="collapsible-header animated-collapse max-lg:tw-shadow-md"
@@ -621,7 +623,7 @@ OPEN:
             class="tw-mt-auto tw-flex tw-w-full tw-place-content-around tw-gap-8 tw-p-[5%] tw-px-[10%] tw-text-black max-md:tw-flex-col max-md:tw-px-6"
         >
             <div class="tw-flex tw-flex-col tw-gap-3">
-                <a class="wordmark" href="#"><img src="./assets/logo.svg" alt="MentorNádo" width="877" height="186" /></a>
+                <a class="wordmark" href="#"><img src="./assets/logo.svg" alt="Mentornádo" width="860" height="186" /></a>
                 <p>Web a&nbsp;systém na získávání klientů pro terapeuty, kouče a&nbsp;mentory.</p>
                 <p>MentorNádo provozuje Peter Kutsos.</p>
                 <p class="tw-text-sm tw-text-gray-700">Fotografie: Brooke Cagle, Unsplash.</p>
