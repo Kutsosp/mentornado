@@ -1,0 +1,508 @@
+// Mobile menu. Rewritten from the Celestial SaaS template's index.js.
+
+// The Czech page and en/index.html share this file
+const isEnglish = document.documentElement.lang === "en"
+const inLang = (cs, en) => (isEnglish ? en : cs)
+
+const collapseBtn = document.getElementById("collapse-btn")
+const collapseIcon = document.getElementById("collapse-icon")
+const menu = document.getElementById("collapsed-header-items")
+
+function setMenu(open) {
+    menu.classList.toggle("is-open", open)
+    collapseBtn.setAttribute("aria-expanded", String(open))
+    collapseBtn.setAttribute("aria-label", open ? inLang("Zavřít menu", "Close menu") : inLang("Otevřít menu", "Open menu"))
+    collapseBtn.classList.toggle("max-lg:tw-fixed", open)
+    collapseIcon.setAttribute("href", open ? "#i-x-lg" : "#i-list")
+}
+
+collapseBtn.addEventListener("click", (e) => {
+    e.stopPropagation()
+    setMenu(!menu.classList.contains("is-open"))
+})
+
+// Close after a link is chosen, on a click outside, and on Escape.
+menu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setMenu(false)
+})
+
+window.addEventListener("click", (e) => {
+    if (menu.classList.contains("is-open") && !menu.contains(e.target)) setMenu(false)
+})
+
+window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("is-open")) {
+        setMenu(false)
+        collapseBtn.focus()
+    }
+})
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1024) setMenu(false)
+})
+
+// Language switcher: the other version opens at the section being read (the ids are the same in both)
+document.querySelectorAll(".lang-switch a").forEach((link) =>
+    link.addEventListener("click", (e) => {
+        if (link.hasAttribute("aria-current")) return e.preventDefault()
+        const read = [...document.querySelectorAll("main > section[id], main .pin-spacer > section[id]")]
+            .filter((section) => section.getBoundingClientRect().top < window.innerHeight / 2)
+            .pop()
+        link.hash = read ? read.id : ""
+    })
+)
+
+// Sticky navbar gets its background once the page is scrolled
+const navbar = document.querySelector("body > header")
+const markScrolled = () => navbar.classList.toggle("is-stuck", window.scrollY > 8)
+window.addEventListener("scroll", markScrolled, { passive: true })
+markScrolled()
+
+// Navbar button (desktop): hidden while the hero button is visible. When that one scrolls away, the links
+// step aside one after another, starting from the left, and the button swings in. Scrolling back reverses it.
+const heroCta = document.querySelector('main > section:first-child .btn[href="#navrh"]')
+const navCta = menu.lastElementChild
+const navLinks = [...menu.querySelectorAll(".header-links")]
+
+if (window.gsap && heroCta) {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    gsap.matchMedia().add("(min-width: 1024px)", () => {
+        let shown = null
+
+        const place = (show, animate) => {
+            const t = animate && !still ? 1 : 0
+            const room = navCta.offsetWidth + parseFloat(getComputedStyle(menu).columnGap || 0)
+            gsap.killTweensOf([navCta, ...navLinks])
+            if (show) {
+                navLinks.forEach((link, i) =>
+                    gsap.to(link, { x: -room, duration: 0.75 * t, delay: 0.07 * i * t, ease: "back.out(1.5)", overwrite: true })
+                )
+                gsap.fromTo(
+                    navCta,
+                    { autoAlpha: 0, x: 48, rotation: 5, scale: 0.85 },
+                    { autoAlpha: 1, x: 0, rotation: 0, scale: 1, duration: 0.8 * t, delay: 0.24 * t, ease: "back.out(1.6)" }
+                )
+            } else {
+                gsap.to(navCta, { autoAlpha: 0, x: 32, scale: 0.9, duration: 0.3 * t, ease: "power2.in" })
+                navLinks.forEach((link, i) =>
+                    gsap.to(link, {
+                        x: 0,
+                        duration: 0.65 * t,
+                        delay: (0.15 + 0.06 * (navLinks.length - 1 - i)) * t,
+                        ease: "power3.out",
+                        overwrite: true,
+                    })
+                )
+            }
+        }
+
+        const watcher = new IntersectionObserver(
+            ([entry]) => {
+                const show = !entry.isIntersecting && entry.boundingClientRect.top < window.innerHeight / 2
+                if (show === shown) return
+                const first = shown === null
+                shown = show
+                if (show || !first) place(show, !first)
+            },
+            { rootMargin: "-60px 0px 0px 0px" }
+        )
+        watcher.observe(heroCta)
+
+        const refit = () => shown && place(true, false)
+        window.addEventListener("resize", refit)
+        return () => {
+            watcher.disconnect()
+            window.removeEventListener("resize", refit)
+            gsap.killTweensOf([navCta, ...navLinks])
+            gsap.set([navCta, ...navLinks], { clearProps: "all" })
+        }
+    })
+}
+
+// Preview request form. Set data-endpoint on the form to the address that should receive the requests.
+const previewForm = document.getElementById("preview-form")
+previewForm.addEventListener("submit", async (e) => {
+    e.preventDefault()
+    const status = previewForm.querySelector(".form-status")
+    const button = previewForm.querySelector("button")
+    const say = (text, state) => {
+        status.textContent = text
+        status.dataset.state = state
+    }
+    if (!previewForm.dataset.endpoint) {
+        say(inLang("Formulář zatím není napojený, nic se neodeslalo.", "The form is not connected yet, so nothing was sent."), "error")
+        return
+    }
+    button.disabled = true
+    say(inLang("Odesíláme…", "Sending…"), "")
+    try {
+        const response = await fetch(previewForm.dataset.endpoint, { method: "POST", body: new FormData(previewForm) })
+        if (!response.ok) throw new Error(response.status)
+        previewForm.classList.add("is-sent")
+        say(inLang("Už to roztáčíme. Návrh vám pošleme e-mailem do 1 pracovního dne.", "It is spinning. We will email you the design within 1 working day."), "done")
+    } catch {
+        say(inLang("Odeslání se nepovedlo. Zkuste to prosím znovu.", "Sending failed. Please try again."), "error")
+        button.disabled = false
+    }
+})
+
+// Motion (GSAP + ScrollTrigger). Without JS, or with reduced motion, everything is simply visible.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+if (window.gsap && window.ScrollTrigger && !reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger)
+
+    // Hero entrance
+    gsap.from("[data-hero]", { opacity: 0, y: 24, duration: 0.7, ease: "power3.out", stagger: 0.09 })
+    gsap.from("[data-hero-photo]", { opacity: 0, duration: 1.4, ease: "sine.out", delay: 0.1 })
+
+    // Headline: the line under "klid" draws itself while the first row appears, then the professions follow
+    const underline = document.querySelector(".calm path")
+    const length = underline.getBoundingClientRect().width * 1.15
+    gsap.fromTo(
+        underline,
+        { strokeDasharray: `${length} ${length * 2}`, strokeDashoffset: length * 1.1, opacity: 0 },
+        { strokeDashoffset: 0, duration: 0.9, delay: 0.35, ease: "power2.inOut", onComplete: () => gsap.set(underline, { clearProps: "strokeDasharray,strokeDashoffset" }) }
+    )
+    gsap.set(underline, { opacity: 1, delay: 0.4 })
+
+    gsap.from("[data-word]", { opacity: 0, y: 8, duration: 1, ease: "sine.out", stagger: 0.35, delay: 0.9 })
+
+    // The shape behind the photo: with a mouse it leans, turns and bulges towards the cursor.
+    // Without one (phones) it changes slowly by itself. The photo stays still.
+    const blob = document.querySelector(".hero-blob")
+    const hero = blob && blob.closest("section")
+    if (hero && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const at = { x: 0, y: 0 } // smoothed cursor position, -1 to 1 from the middle of the hero
+        const draw = () => {
+            const top = 37 - at.x * 16
+            const bottom = 42 - at.x * 16
+            const left = 54 - at.y * 16
+            const right = 39 - at.y * 14
+            blob.style.borderRadius =
+                `${top}% ${100 - top}% ${100 - bottom}% ${bottom}% / ${left}% ${right}% ${100 - right}% ${100 - left}%`
+            blob.style.transform =
+                `translate(calc(-5% + ${at.x * 34}px), calc(6% + ${at.y * 26}px)) rotate(${-6 + at.x * 9}deg)`
+        }
+        let held = false // a click on the photo holds the shape where it is
+        hero.addEventListener("hold", (e) => {
+            held = e.detail
+            if (held) gsap.killTweensOf(at)
+        })
+        const lean = (x, y) =>
+            !held && gsap.to(at, { x, y, duration: 1.6, ease: "power3.out", overwrite: true, onUpdate: draw })
+
+        hero.addEventListener("pointermove", (e) => {
+            const r = hero.getBoundingClientRect()
+            lean(((e.clientX - r.left) / r.width - 0.5) * 2, ((e.clientY - r.top) / r.height - 0.5) * 2)
+        })
+        hero.addEventListener("pointerleave", () => lean(0, 0))
+    } else if (blob) {
+        const drift = gsap.to(blob, {
+            borderRadius: "58% 42% 44% 56% / 41% 57% 43% 59%",
+            rotate: 5,
+            duration: 9,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+        })
+        hero?.addEventListener("hold", (e) => drift.paused(e.detail))
+    }
+
+    // Notifications over the photo: they come and go one after another, at most two at a time,
+    // in the order of a client's path. They wait while the hero is off screen.
+    const notes = gsap.utils.toArray("[data-note]")
+    if (notes.length) {
+        const area = notes[0].parentElement
+        const EVERY = 2.8 // seconds between two notifications
+        const STAY = 4 // seconds a notification stays before it fades
+        const running = new Set()
+        let current = 0
+        let onScreen = true
+        let waiting = false
+        let stopped = false
+        let pending = null
+
+        const next = () => {
+            if (!onScreen) {
+                waiting = true
+                return
+            }
+            const note = notes[current]
+            current = (current + 1) % notes.length
+            const show = gsap.timeline({ onComplete: () => running.delete(show) })
+                .fromTo(note, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" })
+                .to(note, { opacity: 0, y: -8, duration: 0.7, ease: "sine.in" }, STAY)
+            running.add(show)
+            pending = gsap.delayedCall(EVERY, next)
+        }
+
+        // A click anywhere on the photo stops or plays them. It is a real button, so the keyboard works too.
+        const button = document.createElement("button")
+        button.type = "button"
+        button.className = "notes-toggle"
+        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="is-play" d="M8 5l11 7-11 7z"/></svg>'
+        const label = () => (button.title = stopped ? inLang("Spustit oznámení", "Play notifications") : inLang("Zastavit oznámení", "Pause notifications")) && button.setAttribute("aria-label", button.title)
+        label()
+        button.addEventListener("click", () => {
+            stopped = !stopped
+            label()
+            // a pause or play sign flashes in the middle, as in a video player, so the click is seen to work
+            button.classList.toggle("is-stopped", stopped)
+            button.dispatchEvent(new CustomEvent("hold", { bubbles: true, detail: stopped })) // the organic shape listens too
+            gsap.fromTo(button.firstElementChild, { opacity: 1, scale: 0.85 }, { opacity: 0, scale: 1.1, duration: 0.6, delay: 0.45, ease: "sine.in", overwrite: true })
+            pending?.paused(stopped)
+            running.forEach((show) => {
+                if (!stopped) show.play()
+                else if (show.time() < 0.9) show.tweenTo(0.95) // finishes appearing, then holds
+                else if (show.time() < STAY) show.pause() // one that is already leaving may go
+            })
+        })
+        area.append(button)
+
+        gsap.set(notes, { opacity: 0 })
+        pending = gsap.delayedCall(2.4, next)
+        area.classList.add("notes-live")
+        ScrollTrigger.create({
+            trigger: area,
+            start: "top bottom",
+            end: "bottom top",
+            onToggle: (self) => {
+                onScreen = self.isActive
+                if (onScreen && waiting) {
+                    waiting = false
+                    next()
+                }
+            },
+        })
+    }
+
+    // "Co získáte": the shape nearest to the cursor reacts like the one in the hero, the others stay at rest
+    const benefits = document.querySelector("#co-ziskate")
+    if (benefits && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const shapes = [...benefits.querySelectorAll(".blob")].map((el) => {
+            // resting shape as written in the CSS: top-left x, bottom-left x, top-left y, top-right y
+            const r = getComputedStyle(el).getPropertyValue("--shape").match(/[\d.]+/g).map(Number)
+            return { el, x: 0, y: 0, rest: { top: r[0], bottom: r[3], left: r[4], right: r[5] } }
+        })
+        const lean = (shape, x, y) =>
+            gsap.to(shape, {
+                x,
+                y,
+                duration: 1.1,
+                ease: "power3.out",
+                overwrite: true,
+                onUpdate: () => {
+                    const top = shape.rest.top - shape.x * 16
+                    const bottom = shape.rest.bottom - shape.x * 16
+                    const left = shape.rest.left - shape.y * 16
+                    const right = shape.rest.right - shape.y * 14
+                    shape.el.style.setProperty(
+                        "--shape",
+                        `${top}% ${100 - top}% ${100 - bottom}% ${bottom}% / ${left}% ${right}% ${100 - right}% ${100 - left}%`
+                    )
+                    shape.el.style.setProperty(
+                        "--lean",
+                        `translate(${shape.x * 13}%, ${shape.y * 13}%) rotate(${shape.x * 14}deg) scale(${1 + Math.hypot(shape.x, shape.y) * 0.08})`
+                    )
+                },
+            })
+        const clamp = gsap.utils.clamp(-1, 1)
+        let active = null
+
+        benefits.addEventListener("pointermove", (e) => {
+            let nearest = null
+            shapes.forEach((shape) => {
+                const r = shape.el.getBoundingClientRect()
+                const dx = e.clientX - r.left - r.width / 2
+                const dy = e.clientY - r.top - r.height / 2
+                const far = Math.hypot(dx, dy)
+                if (!nearest || far < nearest.far) nearest = { shape, dx, dy, far }
+            })
+            if (active && active !== nearest.shape) lean(active, 0, 0)
+            active = nearest.shape
+            lean(active, clamp(nearest.dx / 140), clamp(nearest.dy / 110))
+        })
+        benefits.addEventListener("pointerleave", () => {
+            if (active) lean(active, 0, 0)
+            active = null
+        })
+    }
+
+    // Cards appear as they scroll into view
+    gsap.set(".reveal", { opacity: 0, y: 28 })
+    ScrollTrigger.batch(".reveal", {
+        start: "top 88%",
+        once: true,
+        onEnter: (batch) =>
+            gsap.to(batch, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.08, overwrite: true }),
+    })
+
+    // Handwritten words stay hidden until their moment, then the self-writing version is loaded and shown.
+    // (Showing the finished word first and swapping it made it flash.)
+    document.querySelectorAll("[data-animated], [data-celebrate]").forEach((img) => img.classList.add("waits"))
+    const writeByHand = (img, src) => {
+        img.addEventListener("load", () => img.classList.remove("waits"), { once: true })
+        img.src = src
+    }
+
+    // Handwritten "zdarma" writes itself when the preview block scrolls into view
+    document.querySelectorAll("img[data-animated]").forEach((img) => {
+        ScrollTrigger.create({
+            trigger: img,
+            start: "top 85%",
+            once: true,
+            onEnter: () => {
+                writeByHand(img, img.dataset.animated)
+            },
+        })
+    })
+
+    // Tornado: a line wound around a funnel. Scrolling spins it; it rests when you stop.
+    const swirlPath = (turn) => {
+        const points = []
+        for (let i = 0; i <= 240; i++) {
+            const u = i / 240
+            const width = 148 * (1 - u) ** 1.15 + 7
+            const angle = 2 * Math.PI * 5.25 * u + turn + Math.PI
+            const x = 170 + width * Math.cos(angle) + 16 * Math.sin(u * 4.2)
+            const y = 34 + u * 286 + width * 0.17 * Math.sin(angle)
+            points.push(x.toFixed(1) + " " + y.toFixed(1))
+        }
+        return "M" + points.join("L")
+    }
+    document.querySelectorAll("[data-swirl]").forEach((svg) => {
+        const line = svg.querySelector("path")
+        const state = { turn: 0, spin: 0 } // turn follows the scroll, spin comes from hovering
+        const redraw = () => line.setAttribute("d", swirlPath(state.turn + state.spin))
+        gsap.to(state, {
+            turn: -Math.PI * 5,
+            ease: "none",
+            onUpdate: redraw,
+            scrollTrigger: { trigger: svg, start: "top bottom", end: "bottom top", scrub: 1.2 },
+        })
+
+        // Hovering the button or the tornado gives it a whirl that slows down by itself
+        const box = svg.closest(".submit")
+        if (box && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            const whirl = () =>
+                gsap.to(state, { spin: state.spin - Math.PI * 6, duration: 2.2, ease: "power3.out", overwrite: "auto", onUpdate: redraw })
+            ;[svg, box.querySelector("button")].forEach((el) => el.addEventListener("pointerenter", whirl))
+        }
+    })
+
+    // "Jak to probíhá": scrolling draws the tornado, and each deliverable appears when the line reaches its peak.
+    // Desktop: the section is pinned while this happens. Phones: it draws while the tall version scrolls past.
+    const timeline = document.querySelector("[data-timeline]")
+    const finish = document.querySelector("[data-finish]")
+    if (timeline && finish) {
+        const section = timeline.closest("section")
+        const peaks = [...timeline.querySelectorAll(".peak")]
+        const lines = timeline.querySelectorAll("path")
+        let celebrated = false
+        timeline.classList.add("timeline-live")
+
+        // "hotovo!" writes itself and confetti in the three colours bursts, once
+        const celebrate = (stage) => {
+            finish.classList.add("is-on")
+            if (celebrated) return
+            celebrated = true
+            const hand = finish.querySelector("[data-celebrate]")
+            writeByHand(hand, hand.dataset.celebrate)
+            gsap.from(finish.querySelector("h3"), { scale: 0.8, opacity: 0, duration: 0.8, ease: "back.out(2)" })
+            const reach = Math.min(360, window.innerWidth * 0.45)
+            for (let i = 0; i < 46; i++) {
+                const bit = document.createElement("span")
+                bit.className = "confetti"
+                bit.setAttribute("aria-hidden", "true")
+                bit.style.backgroundColor = ["#6f75ff", "#12b5a5", "#ff7d47", "#4f55c1"][i % 4]
+                bit.style.borderRadius = i % 3 ? "2px" : "50%"
+                stage.append(bit)
+                const time = gsap.utils.random(1.5, 2.4)
+                gsap.set(bit, { scale: gsap.utils.random(0.6, 1.2) })
+                gsap.to(bit, { x: gsap.utils.random(-reach, reach), rotation: gsap.utils.random(-540, 540), duration: time, ease: "power2.out" })
+                gsap.timeline({ onComplete: () => bit.remove() })
+                    .to(bit, { y: gsap.utils.random(-260, -80), duration: time * 0.38, ease: "power2.out" })
+                    .to(bit, { y: gsap.utils.random(60, 200), duration: time * 0.62, ease: "power1.in" })
+                    .to(bit, { opacity: 0, duration: time * 0.3 }, time * 0.7)
+            }
+        }
+
+        const draw = (part, small) => {
+            lines.forEach((line) => {
+                line.style.strokeDasharray = "1000 1100"
+                line.style.strokeDashoffset = 1015 * (1 - part)
+            })
+            peaks.forEach((peak) => {
+                peak.classList.toggle("is-on", part >= Number(small ? peak.dataset.atSmall : peak.dataset.at))
+            })
+        }
+
+        gsap.matchMedia().add({ wide: "(min-width: 1024px)", small: "(max-width: 1023px)" }, ({ conditions }) => {
+            const { small } = conditions
+            const drawn = { part: 0 }
+            draw(0, small)
+            if (small) {
+                gsap.to(drawn, {
+                    part: 1,
+                    ease: "none",
+                    onUpdate: () => draw(drawn.part, true),
+                    scrollTrigger: { trigger: timeline, start: "top 72%", end: "bottom 78%", scrub: 0.8 },
+                })
+                ScrollTrigger.create({ trigger: finish, start: "top 68%", once: true, onEnter: () => celebrate(finish) })
+                return
+            }
+            // The ending hangs below the scene, outside the pinned screen. A window too low for the tornado gets no pin.
+            const scene = timeline.parentElement
+            section.classList.add("story-pinned")
+            const fits = section.offsetHeight <= window.innerHeight + 4
+            section.classList.toggle("story-pinned", fits)
+            const update = () => draw(drawn.part, false)
+            if (!fits) {
+                gsap.to(drawn, {
+                    part: 1,
+                    ease: "none",
+                    onUpdate: update,
+                    scrollTrigger: { trigger: timeline, start: "top 72%", end: "bottom 78%", scrub: 0.6 },
+                })
+                ScrollTrigger.create({ trigger: finish, start: "top 80%", once: true, onEnter: () => celebrate(timeline) })
+                return
+            }
+            const slide = () => {
+                const bottom = scene.offsetTop + scene.offsetHeight + finish.offsetHeight + 8
+                return -Math.max(0, bottom + scene.offsetParent.offsetTop - window.innerHeight + 44)
+            }
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top top",
+                    end: "+=200%",
+                    pin: true,
+                    anticipatePin: 1,
+                    scrub: 0.6,
+                    refreshPriority: 1,
+                    invalidateOnRefresh: true,
+                },
+                onUpdate() {
+                    if (this.progress() > 0.78) celebrate(timeline)
+                    else finish.classList.remove("is-on")
+                },
+            })
+                .to(drawn, { part: 1, duration: 0.74, ease: "none", onUpdate: update })
+                .to(scene, { y: slide, duration: 0.24, ease: "sine.inOut" }, 0.58)
+                .to({}, { duration: 0.18 }) // the finished scene stays for a moment
+            return () => section.classList.remove("story-pinned")
+        })
+        ScrollTrigger.sort()
+        ScrollTrigger.refresh()
+    }
+
+    // Lenis: smooth mouse-wheel scrolling, on the same clock as GSAP. Phones keep their own scrolling.
+    if (window.Lenis && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const lenis = new Lenis({ autoRaf: false, lerp: 0.12, anchors: true })
+        lenis.on("scroll", ScrollTrigger.update)
+        gsap.ticker.add((time) => lenis.raf(time * 1000))
+        gsap.ticker.lagSmoothing(0)
+    }
+}
