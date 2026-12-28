@@ -1356,6 +1356,11 @@ body > header.is-stuck::before {
     margin-top: 0.2rem;
 }
 
+/* The unfolding list clips its edges, which would cut the hover shadow into a box */
+.plan-all .btn:hover {
+    box-shadow: none;
+}
+
 .plan-all > .plan-group:first-of-type {
     margin-top: 0.5rem;
 }
