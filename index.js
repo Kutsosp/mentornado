@@ -635,3 +635,62 @@ if (window.gsap && window.ScrollTrigger && !reduceMotion) {
         gsap.ticker.lagSmoothing(0)
     }
 }
+
+// Terms with a definition: one card for the page, opened by hover, keyboard focus or tap
+const terms = document.querySelectorAll(".term")
+if (terms.length) {
+    const card = document.createElement("div")
+    card.className = "term-card"
+    card.id = "term-card"
+    card.setAttribute("role", "tooltip")
+    document.body.append(card)
+    let current = null
+    let closing = 0
+    const close = () => {
+        card.classList.remove("is-open")
+        current?.removeAttribute("aria-describedby")
+        current = null
+    }
+    const closeSoon = () => (closing = setTimeout(close, 200)) // time to move the mouse onto the card
+    // The card stays with its term while the page moves, and closes when the term leaves the screen or slides under the header
+    const place = () => {
+        if (!current) return
+        const at = current.getBoundingClientRect()
+        if (at.top < 50 || at.bottom > window.innerHeight) return close()
+        // In the price lists the terms sit under each other, so on wide screens the card opens beside the word, not over the next one
+        if (current.closest(".plan") && window.innerWidth >= 1024) {
+            const right = at.right + 14
+            card.style.left = `${right + card.offsetWidth > document.documentElement.clientWidth - 16 ? at.left - card.offsetWidth - 14 : right}px`
+            card.style.top = `${Math.min(Math.max(70, at.top - 14), window.innerHeight - card.offsetHeight - 8)}px`
+            return
+        }
+        const left = Math.min(Math.max(16, at.left), document.documentElement.clientWidth - card.offsetWidth - 16)
+        const below = at.bottom + 10
+        card.style.left = `${left}px`
+        card.style.top = `${below + card.offsetHeight > window.innerHeight - 8 ? at.top - card.offsetHeight - 10 : below}px`
+    }
+    const open = (term) => {
+        clearTimeout(closing)
+        if (current === term) return
+        close()
+        current = term
+        const name = document.createElement("strong")
+        name.textContent = term.dataset.name || term.textContent
+        card.replaceChildren(name, term.dataset.term)
+        term.setAttribute("aria-describedby", card.id)
+        place()
+        card.classList.add("is-open")
+    }
+    terms.forEach((term) => {
+        term.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && open(term))
+        term.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && closeSoon())
+        term.addEventListener("focus", () => open(term))
+        term.addEventListener("blur", close)
+        term.addEventListener("click", () => open(term))
+    })
+    card.addEventListener("pointerenter", () => clearTimeout(closing))
+    card.addEventListener("pointerleave", closeSoon)
+    document.addEventListener("pointerdown", (e) => !e.target.closest(".term, .term-card") && close())
+    document.addEventListener("keydown", (e) => e.key === "Escape" && close())
+    window.addEventListener("scroll", place, { passive: true })
+}

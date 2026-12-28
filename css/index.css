@@ -1972,3 +1972,52 @@ main > section.letter .letter-author p {
         font-size: 1.05rem;
     }
 }
+
+/* ---------- Terms with a definition ----------
+   Dotted underline; hover, focus or tap opens a small card, like the previews on Wikipedia (index.js). */
+.term {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    cursor: help;
+}
+
+/* Lighter in the long lists, so the prices stay easy to scan */
+.plan .term {
+    text-decoration-thickness: 1px;
+    text-decoration-color: #7a80a8;
+}
+
+.timeline-live .peak:not(.is-on) .term {
+    visibility: hidden;
+}
+
+.term-card {
+    position: fixed;
+    z-index: 60;
+    width: min(20rem, calc(100vw - 2rem));
+    padding: 1rem 1.15rem;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    box-shadow: 0 14px 36px -10px #1f235766, 0 0 0 1px #dcdefa;
+    color: #374151;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: left;
+    transition: opacity 0.15s ease;
+}
+
+.term-card strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: #141414;
+}
+
+.term-card:not(.is-open) {
+    opacity: 0;
+    visibility: hidden;
+}
