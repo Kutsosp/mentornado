@@ -142,7 +142,7 @@ previewForm.addEventListener("submit", async (e) => {
         if (!response.ok) throw new Error(response.status)
         previewForm.classList.add("is-sent")
         playTabIcon()
-        say(inLang("Už to roztáčíme. Návrh vám pošleme e-mailem do 1 pracovního dne.", "It is spinning. We will email you the design within 1 working day."), "done")
+        say(inLang("Už to roztáčíme. Návrh vám pošleme e-mailem do 1 pracovního dne.", "We're on it. We'll email you the design within 1 working day."), "done")
     } catch {
         say(inLang("Odeslání se nepovedlo. Zkuste to prosím znovu.", "Sending failed. Please try again."), "error")
         button.disabled = false
