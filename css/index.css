@@ -1915,18 +1915,23 @@ main > section.letter .letter-author p {
     line-height: 1.3;
 }
 
-.letter-author strong,
-.letter-author em,
-.letter-author a {
+/* Name and address on one line, role below, as in the Basecamp letter */
+.letter-author span,
+.letter-author em {
     display: block;
 }
 
-.letter-author strong {
+.letter-author span {
     color: #141414;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-.letter-author em,
-.letter-author a {
+.letter-author span a {
+    font-weight: inherit;
+}
+
+.letter-author em {
     font-size: 0.95rem;
 }
 
@@ -1947,11 +1952,23 @@ main > section.letter .letter-author p {
         transform: rotate(-0.5deg);
     }
 
+    .letter-author span,
+    .letter-author em {
+        font-size: min(1em, 3.7vw);
+    }
+
     .letter-pile::before {
         transform: rotate(0.5deg);
     }
 
     .letter-pile::after {
         transform: rotate(-1.1deg);
+    }
+}
+
+/* Smallest phones: the English line above the form has to fit on one row */
+@media (max-width: 359px) {
+    #navrh .call-panel > p:first-child {
+        font-size: 1.05rem;
     }
 }
