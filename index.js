@@ -140,6 +140,9 @@ previewForm.addEventListener("submit", async (e) => {
     try {
         const response = await fetch(previewForm.dataset.endpoint, { method: "POST", body: new FormData(previewForm) })
         if (!response.ok) throw new Error(response.status)
+        // Google Analytics key event (js/analytics.js). Option positions, so both languages report the same values
+        const profession = ["therapy", "coaching", "mentoring", "other"][previewForm.elements.obor.selectedIndex - 1]
+        window.track?.("generate_lead", { profession })
         previewForm.classList.add("is-sent")
         playTabIcon()
         say(inLang("Už to roztáčíme. Návrh vám pošleme e-mailem do 1 pracovního dne.", "We're on it. We'll email you the design within 1 working day."), "done")
