@@ -47,7 +47,7 @@ OPEN:
         <link rel="preload" href="./fonts/elsie-swash.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="./fonts/righteous.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="stylesheet" href="./css/tailwind-build.css" />
-        <link rel="stylesheet" href="./css/index.css?v=5" />
+        <link rel="stylesheet" href="./css/index.css?v=6" />
         <script>document.documentElement.classList.add("js")</script>
     </head>
     <body class="tw-flex tw-min-h-[100vh] tw-flex-col tw-bg-[#ffffff] tw-text-[#141414]">
@@ -220,16 +220,30 @@ OPEN:
             <section
                 class="tw-relative tw-flex tw-w-full tw-max-w-[100vw] tw-flex-col tw-place-content-center tw-place-items-center tw-overflow-hidden tw-p-6"
             >
-                <div class="tw-flex tw-max-w-[46.875rem] tw-flex-col tw-gap-5 tw-text-center">
-                    <h2 class="tw-mt-10 tw-text-4xl tw-font-semibold max-lg:tw-text-3xl">
-                        Od prvního hledání
-                        <span class="tw-text-primary">po setkání</span>
-                    </h2>
-                    <p class="tw-text-lg tw-text-gray-700">
-                        Návštěvník vás najde, objedná se online a&nbsp;před setkáním dostane připomínku.
-                        Podle balíčku připravíme samotný web, nebo i&nbsp;celou cestu od prvního kontaktu
-                        po rezervaci.
-                    </p>
+                <div class="pitch">
+                    <div class="pitch-copy">
+                        <h2 class="tw-text-4xl tw-font-semibold max-lg:tw-text-3xl">
+                            Svým klientům pomáháte najít stabilitu a&nbsp;klid.
+                            <span class="tw-text-primary">Kdo ale pomáhá vám?</span>
+                        </h2>
+                        <p class="tw-text-lg tw-text-gray-700">Znáte to:</p>
+                        <p class="tw-text-lg tw-text-gray-700">Mezi sezeními odepisujete, jestli by místo středy nešel čtvrtek.</p>
+                        <p class="tw-text-lg tw-text-gray-700">Někdo se zeptá na cenu, napíše „ještě si to rozmyslím“ a&nbsp;už se neozve.</p>
+                        <p class="tw-text-lg tw-text-gray-700">Cestou domů si pustíte podcast a&nbsp;dozvíte se, že máte dělat marketing. Web jste přitom naposledy aktualizovali v&nbsp;roce&nbsp;2018.</p>
+                        <p class="tw-text-lg tw-text-gray-700">Večer rozesíláte připomínky na další den. A&nbsp;druhý den ve dvě stejně čekáte na klienta, který nedorazí. A&nbsp;nezaplatí.</p>
+                        <p class="tw-text-lg tw-text-gray-700">A&nbsp;u&nbsp;toho všeho máte být <strong>plně přítomni</strong> pro ty, kterým jste oporou.</p>
+                        <p class="tw-text-lg tw-text-gray-700">Není divu, že z&nbsp;toho jde hlava kolem.</p>
+                        <p class="tw-text-lg tw-text-gray-700">Připravíme vám web a&nbsp;profily na Googlu, Firmy.cz i&nbsp;v&nbsp;katalozích.<br />Rezervace, platby předem, připomínky <span class="tw-whitespace-nowrap">a&nbsp;e-maily</span> pro nerozhodnuté se pak točí samy.</p>
+                        <p class="tw-text-lg tw-text-gray-700">Vám zůstane klidná hlava na to hlavní: na vaše klienty.</p>
+                    </div>
+                    <div class="call-panel pitch-cta">
+                        <p class="tw-text-2xl tw-font-semibold">Uprostřed tornáda je největší klid.</p>
+                        <a class="btn btn-tornado" href="#navrh">
+                            <svg viewBox="-116 -62 180 186" aria-hidden="true"><path d="M-104 -34C-78 -58 48 -56 48 -30C48 -4 -84 -14 -84 12C-84 32 16 20 12 42C8 60 -70 48 -68 66C-66 82 -12 72 -18 88C-22 100 -52 94 -48 107C-46 113 -36 114 -28 110" pathLength="100" /></svg>
+                            <span>Roztočit Mentornádo</span>
+                        </a>
+                        <p class="tw-text-gray-700">Začneme návrhem webu zdarma.</p>
+                    </div>
                 </div>
             </section>
 
@@ -431,7 +445,7 @@ OPEN:
                     </div>
                     <div class="beam reveal plan plan-main">
                         <span class="beam-fill" aria-hidden="true"></span>
-                        <p class="plan-badge tw-absolute">Doporučujeme</p>
+                        <p class="plan-badge tw-absolute">Volba klientů</p>
                         <div class="plan-head">
                             <span class="plan-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C13.11 4 14 4.89 14 6S13.11 8 12 8 10 7.11 10 6 10.9 4 12 4M21 16V14C18.76 14 16.84 13.04 15.4 11.32L14.06 9.72C13.68 9.26 13.12 9 12.53 9H11.5C10.89 9 10.33 9.26 9.95 9.72L8.61 11.32C7.16 13.04 5.24 14 3 14V16C5.77 16 8.19 14.83 10 12.75V15L6.12 16.55C5.45 16.82 5 17.5 5 18.21C5 19.2 5.8 20 6.79 20H9V19.5C9 18.12 10.12 17 11.5 17H14.5C14.78 17 15 17.22 15 17.5S14.78 18 14.5 18H11.5C10.67 18 10 18.67 10 19.5V20H17.21C18.2 20 19 19.2 19 18.21C19 17.5 18.55 16.82 17.88 16.55L14 15V12.75C15.81 14.83 18.23 16 21 16Z" /></svg></span>
                             <h3>Klidná hlava</h3>
