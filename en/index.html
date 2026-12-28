@@ -34,7 +34,7 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
         <link rel="preload" href="../fonts/elsie-swash.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="../fonts/righteous.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="stylesheet" href="../css/tailwind-build.css" />
-        <link rel="stylesheet" href="../css/index.css?v=15" />
+        <link rel="stylesheet" href="../css/index.css?v=16" />
         <script>document.documentElement.classList.add("js")</script>
     </head>
     <body class="tw-flex tw-min-h-[100vh] tw-flex-col tw-bg-[#ffffff] tw-text-[#141414]">
@@ -374,7 +374,6 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
                         <p class="plan-who">A website you can send people to.</p>
                         <p class="plan-price">CZK&nbsp;18,000</p>
                         <p class="plan-line">one-off</p>
-                        <p class="plan-line">Monthly care CZK&nbsp;2,000</p>
                         <a href="#navrh" class="btn btn-soft">Start now</a>
                         <ul class="plain">
                             <li>5&nbsp;tailored pages from a ready-made template</li>
@@ -382,15 +381,17 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
                             <li><button type="button" class="term" data-term="A Google tool that shows which searches bring people to your website.">Google Search Console</button></li>
                             <li><button type="button" class="term" data-term="A tool from Seznam, a Czech search engine, that shows whether your website appears in its search results.">Seznam Webmaster</button></li>
                         </ul>
-                        <details class="plan-all">
-                            <summary><span class="when-closed">What monthly care includes</span><span class="when-open">What monthly care includes</span></summary>
-                        <ul class="plain">
-                            <li>Website hosting</li>
-                            <li>Regular maintenance and checks</li>
-                            <li>Small edits</li>
-                            <li>Results report</li>
-                        </ul>
-                        </details>
+                        <div class="plan-care">
+                            <h4>We keep looking after your website</h4>
+                            <ul class="checks">
+                                <li>Website hosting</li>
+                                <li>Regular maintenance and checks</li>
+                                <li>Small edits</li>
+                                <li>Monthly performance reports</li>
+                                <li>New trends, once we've tested them</li>
+                            </ul>
+                            <p>CZK&nbsp;2,000 a month</p>
+                        </div>
                     </div>
                     <div class="beam reveal plan plan-main">
                         <span class="beam-fill" aria-hidden="true"></span>
@@ -412,7 +413,7 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
                             <li>Profiles and directories</li>
                         </ul>
                         <details class="plan-all">
-                            <summary><span class="when-closed">See 29&nbsp;benefits</span><span class="when-open">Hide the list</span></summary>
+                            <summary><span class="when-closed">See 25&nbsp;benefits</span><span class="when-open">Hide the list</span></summary>
                         <h4 class="plan-group">Website and analytics</h4>
                         <ul class="checks">
                             <li>Tailored website, 5&nbsp;pages</li>
@@ -450,31 +451,45 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
                             <li>ChatGPT business profile, if OpenAI allows it for your practice</li>
                             <li>Listings in at least 3&nbsp;directories for your field</li>
                         </ul>
-                        <h4 class="plan-group">In monthly care for CZK&nbsp;2,000</h4>
-                        <ul class="checks">
-                            <li>Website hosting</li>
-                            <li>Regular maintenance and checks</li>
-                            <li>Small edits</li>
-                            <li>Results report</li>
-                        </ul>
                         <a href="#navrh" class="btn">Get peace of mind</a>
                         </details>
+                        <div class="plan-care">
+                            <h4>We keep looking after your website</h4>
+                            <ul class="checks">
+                                <li>Website hosting</li>
+                                <li>Regular maintenance and checks</li>
+                                <li>Small edits</li>
+                                <li>Monthly performance reports</li>
+                                <li>New trends, once we've tested them</li>
+                            </ul>
+                            <p>CZK&nbsp;2,000 a month</p>
+                        </div>
                     </div>
                     <div class="reveal plan">
                         <h3>Leading Authority</h3>
                         <p class="plan-who">Long-term visibility in search and in AI answers.</p>
                         <p class="plan-price">CZK&nbsp;55,900</p>
                         <p class="plan-line">one-off</p>
-                        <p class="plan-line">plus CZK&nbsp;29,900 a month, 6&nbsp;months minimum</p>
                         <a href="#navrh" class="btn btn-soft">Start now</a>
                         <ul class="plain">
                             <li>Everything in Peace of Mind</li>
                             <li>Keyword analysis</li>
                             <li>Analysis of what people ask AI</li>
-                            <li>2&nbsp;articles a month</li>
-                            <li><button type="button" class="term" data-term="Getting links to your website from other websites. They help search engines see that it can be trusted.">Link building</button></li>
                         </ul>
                         <p class="plan-small">We only take on one client at a time for this package, so you'll have our full attention.</p>
+                        <div class="plan-care">
+                            <h4>Our work continues every month</h4>
+                            <ul class="checks">
+                                <li>2&nbsp;articles a month</li>
+                                <li><button type="button" class="term" data-term="Getting links to your website from other websites. They help search engines see that it can be trusted.">Link building</button></li>
+                                <li>Website hosting</li>
+                                <li>Regular maintenance and checks</li>
+                                <li>Small edits</li>
+                                <li>Monthly performance reports</li>
+                                <li>New trends, once we've tested them</li>
+                            </ul>
+                            <p>CZK&nbsp;29,900 a month</p>
+                        </div>
                     </div>
                 </div>
                 <ul class="signals">
@@ -500,8 +515,67 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
                 </p>
             </section>
 
+            <section
+                class="tw-mt-10 tw-flex tw-w-full tw-flex-col tw-place-content-center tw-place-items-center tw-p-[5%] tw-px-[10%] max-md:tw-px-6"
+                id="navrh"
+            >
+                <div class="call-panel reveal tw-flex tw-w-full tw-max-w-[53.75rem] tw-flex-col tw-place-items-center tw-gap-4 tw-text-center">
+                    <p class="tw-flex tw-flex-wrap tw-place-content-center tw-place-items-center tw-gap-3 tw-text-2xl tw-text-primary max-md:tw-text-xl">
+                        <span class="tw-whitespace-nowrap">Get your</span>
+                        <img
+                            class="hand"
+                            src="../assets/images/free-static.svg"
+                            data-animated="../assets/images/free.svg"
+                            alt="free"
+                            width="171"
+                            height="113"
+                            style="height: 3.4rem"
+                            loading="lazy"
+                        />
+                        <span class="tw-whitespace-nowrap">website redesign</span>
+                    </p>
+                    <h2 class="tw-text-4xl tw-font-semibold max-lg:tw-text-3xl">Take your website for a spin</h2>
+                    <p class="preview-lead tw-text-lg tw-text-gray-700">
+                        Send us a link to your website or profile. Within 1&nbsp;working day we will show you what your new homepage could look like.
+                    </p>
+                    <form class="preview-form" id="preview-form" method="post" data-endpoint="">
+                        <input type="hidden" name="jazyk" value="en" />
+                        <label class="field">
+                            <span>Name</span>
+                            <input type="text" name="jmeno" autocomplete="name" required />
+                        </label>
+                        <label class="field">
+                            <span>Email</span>
+                            <input type="email" name="email" autocomplete="email" required />
+                        </label>
+                        <label class="field">
+                            <span>What you do</span>
+                            <select name="obor" required>
+                                <option value="">Choose</option>
+                                <option value="Terapie">Therapy</option>
+                                <option value="Koučink">Coaching</option>
+                                <option value="Mentoring">Mentoring</option>
+                                <option value="Něco jiného">Something else</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Link to your website or profile</span>
+                            <input type="text" name="odkaz" inputmode="url" autocomplete="url" placeholder="www.yourwebsite.com" required />
+                        </label>
+                        <div class="submit">
+                            <svg class="swirl swirl-button" viewBox="0 0 340 340" aria-hidden="true" data-swirl><path d="M15.0 34.0L17.4 31.6L22.7 29.3L30.8 27.2L41.4 25.3L54.3 23.6L69.3 22.3L86.2 21.4L104.4 20.9L123.8 20.9L143.9 21.3L164.4 22.1L184.8 23.5L204.9 25.3L224.1 27.5L242.2 30.2L258.9 33.3L273.8 36.7L286.7 40.5L297.4 44.5L305.7 48.7L311.4 53.0L314.6 57.4L315.1 61.9L312.9 66.3L308.3 70.6L301.2 74.7L291.8 78.6L280.4 82.3L267.2 85.7L252.4 88.7L236.4 91.3L219.5 93.6L201.9 95.4L184.1 96.8L166.4 97.8L149.1 98.4L132.6 98.5L117.1 98.3L103.0 97.8L90.5 96.9L79.8 95.8L71.1 94.5L64.6 93.0L60.3 91.4L58.4 89.7L58.8 88.0L61.4 86.4L66.4 84.8L73.4 83.4L82.4 82.2L93.2 81.3L105.5 80.6L119.1 80.3L133.8 80.2L149.2 80.6L165.1 81.3L181.2 82.3L197.1 83.8L212.5 85.6L227.2 87.7L241.0 90.2L253.5 92.9L264.5 96.0L273.9 99.2L281.5 102.6L287.1 106.2L290.8 109.9L292.4 113.6L292.0 117.3L289.6 121.0L285.2 124.5L279.0 127.9L271.1 131.2L261.7 134.2L250.9 136.9L239.1 139.4L226.4 141.6L213.1 143.5L199.5 145.1L185.8 146.3L172.2 147.2L159.1 147.8L146.7 148.1L135.1 148.2L124.7 148.0L115.6 147.5L107.9 146.9L101.8 146.2L97.3 145.3L94.6 144.3L93.6 143.4L94.4 142.4L96.9 141.5L101.0 140.7L106.6 140.0L113.7 139.5L122.0 139.2L131.4 139.0L141.7 139.2L152.6 139.6L164.0 140.2L175.6 141.1L187.2 142.4L198.6 143.8L209.6 145.6L220.0 147.5L229.5 149.8L238.1 152.2L245.5 154.8L251.6 157.5L256.4 160.4L259.8 163.3L261.7 166.3L262.1 169.3L261.0 172.3L258.5 175.3L254.6 178.1L249.5 180.8L243.2 183.4L235.9 185.9L227.8 188.1L218.9 190.1L209.5 191.9L199.8 193.5L190.0 194.9L180.1 196.0L170.5 196.9L161.3 197.6L152.7 198.1L144.8 198.4L137.7 198.6L131.6 198.6L126.5 198.5L122.6 198.3L119.8 198.0L118.3 197.8L117.9 197.5L118.7 197.2L120.7 197.0L123.8 196.9L127.8 196.8L132.8 196.9L138.5 197.2L144.9 197.5L151.8 198.1L159.0 198.8L166.5 199.8L174.0 200.9L181.4 202.1L188.6 203.6L195.4 205.2L201.8 207.0L207.5 208.9L212.5 211.0L216.7 213.1L220.1 215.3L222.5 217.6L224.0 220.0L224.6 222.3L224.2 224.7L222.9 227.0L220.7 229.2L217.7 231.4L213.9 233.6L209.5 235.6L204.5 237.5L199.0 239.2L193.2 240.9L187.2 242.4L181.0 243.7L174.9 245.0L168.8 246.0L163.0 247.0L157.5 247.8L152.4 248.5L147.8 249.1L143.8 249.7L140.4 250.1L137.7 250.5L135.6 250.9L134.3 251.3L133.7 251.6L133.7 252.0L134.4 252.3L135.7 252.8L137.7 253.3L140.1 253.8L142.9 254.4L146.1 255.2L149.7 256.0L153.4 256.9L157.2 257.9L161.0 259.0L164.8 260.2L168.5 261.5L172.0 262.9L175.2 264.4L178.1 266.0L180.6 267.6L182.7 269.2L184.3 270.9L185.5 272.7L186.2 274.4L186.4 276.2L186.2 277.9L185.5 279.6L184.4 281.3L182.9 283.0L181.1 284.6L178.9 286.2L176.6 287.7L174.1 289.2L171.4 290.5L168.7 291.9L165.9 293.1L163.2 294.3L160.6 295.5L158.1 296.6L155.8 297.6L153.7 298.6L151.8 299.6L150.2 300.5L148.8 301.4L147.8 302.3L147.0 303.2L146.5 304.1L146.3 305.0L146.3 305.9L146.6 306.8L147.0 307.7L147.6 308.7L148.4 309.7L149.3 310.7L150.3 311.8L151.3 312.9L152.3 314.0L153.3 315.2L154.3 316.4L155.2 317.6L156.1 318.8" pathLength="1000" /></svg>
+                            <button class="btn" type="submit">Get my free design</button>
+                        </div>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                    </form>
+                    <p class="tw-text-sm tw-text-gray-700">
+                        The design covers your homepage, with no obligation.
+                    </p>
+                </div>
+            </section>
+
             <section class="tw-mt-10 tw-flex tw-w-full tw-flex-col tw-place-items-center tw-p-6" id="otazky">
-                <h2 class="tw-text-center tw-text-3xl tw-font-medium tw-text-primary max-md:tw-text-2xl">Common questions</h2>
+                <h2 class="tw-text-center tw-text-3xl tw-font-medium tw-text-primary max-md:tw-text-2xl">Frequently asked questions</h2>
                 <div class="faq tw-mt-8 tw-flex tw-w-full tw-max-w-[47.5rem] tw-flex-col">
                     <details>
                         <summary>What exactly do I get in the free design?</summary>
@@ -579,65 +653,6 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
                     </details>
                 </div>
             </section>
-
-            <section
-                class="tw-mt-10 tw-flex tw-w-full tw-flex-col tw-place-content-center tw-place-items-center tw-p-[5%] tw-px-[10%] max-md:tw-px-6"
-                id="navrh"
-            >
-                <div class="call-panel reveal tw-flex tw-w-full tw-max-w-[53.75rem] tw-flex-col tw-place-items-center tw-gap-4 tw-text-center">
-                    <p class="tw-flex tw-flex-wrap tw-place-content-center tw-place-items-center tw-gap-3 tw-text-2xl tw-text-primary max-md:tw-text-xl">
-                        <span class="tw-whitespace-nowrap">Get your</span>
-                        <img
-                            class="hand"
-                            src="../assets/images/free-static.svg"
-                            data-animated="../assets/images/free.svg"
-                            alt="free"
-                            width="171"
-                            height="113"
-                            style="height: 3.4rem"
-                            loading="lazy"
-                        />
-                        <span class="tw-whitespace-nowrap">website redesign</span>
-                    </p>
-                    <h2 class="tw-text-4xl tw-font-semibold max-lg:tw-text-3xl">Take your website for a spin</h2>
-                    <p class="preview-lead tw-text-lg tw-text-gray-700">
-                        Send us a link to your website or profile. Within 1&nbsp;working day we will show you what your new homepage could look like.
-                    </p>
-                    <form class="preview-form" id="preview-form" method="post" data-endpoint="">
-                        <input type="hidden" name="jazyk" value="en" />
-                        <label class="field">
-                            <span>Name</span>
-                            <input type="text" name="jmeno" autocomplete="name" required />
-                        </label>
-                        <label class="field">
-                            <span>Email</span>
-                            <input type="email" name="email" autocomplete="email" required />
-                        </label>
-                        <label class="field">
-                            <span>What you do</span>
-                            <select name="obor" required>
-                                <option value="">Choose</option>
-                                <option value="Terapie">Therapy</option>
-                                <option value="Koučink">Coaching</option>
-                                <option value="Mentoring">Mentoring</option>
-                                <option value="Něco jiného">Something else</option>
-                            </select>
-                        </label>
-                        <label class="field">
-                            <span>Link to your website or profile</span>
-                            <input type="text" name="odkaz" inputmode="url" autocomplete="url" placeholder="www.yourwebsite.com" required />
-                        </label>
-                        <div class="submit">
-                            <svg class="swirl swirl-button" viewBox="0 0 340 340" aria-hidden="true" data-swirl><path d="M15.0 34.0L17.4 31.6L22.7 29.3L30.8 27.2L41.4 25.3L54.3 23.6L69.3 22.3L86.2 21.4L104.4 20.9L123.8 20.9L143.9 21.3L164.4 22.1L184.8 23.5L204.9 25.3L224.1 27.5L242.2 30.2L258.9 33.3L273.8 36.7L286.7 40.5L297.4 44.5L305.7 48.7L311.4 53.0L314.6 57.4L315.1 61.9L312.9 66.3L308.3 70.6L301.2 74.7L291.8 78.6L280.4 82.3L267.2 85.7L252.4 88.7L236.4 91.3L219.5 93.6L201.9 95.4L184.1 96.8L166.4 97.8L149.1 98.4L132.6 98.5L117.1 98.3L103.0 97.8L90.5 96.9L79.8 95.8L71.1 94.5L64.6 93.0L60.3 91.4L58.4 89.7L58.8 88.0L61.4 86.4L66.4 84.8L73.4 83.4L82.4 82.2L93.2 81.3L105.5 80.6L119.1 80.3L133.8 80.2L149.2 80.6L165.1 81.3L181.2 82.3L197.1 83.8L212.5 85.6L227.2 87.7L241.0 90.2L253.5 92.9L264.5 96.0L273.9 99.2L281.5 102.6L287.1 106.2L290.8 109.9L292.4 113.6L292.0 117.3L289.6 121.0L285.2 124.5L279.0 127.9L271.1 131.2L261.7 134.2L250.9 136.9L239.1 139.4L226.4 141.6L213.1 143.5L199.5 145.1L185.8 146.3L172.2 147.2L159.1 147.8L146.7 148.1L135.1 148.2L124.7 148.0L115.6 147.5L107.9 146.9L101.8 146.2L97.3 145.3L94.6 144.3L93.6 143.4L94.4 142.4L96.9 141.5L101.0 140.7L106.6 140.0L113.7 139.5L122.0 139.2L131.4 139.0L141.7 139.2L152.6 139.6L164.0 140.2L175.6 141.1L187.2 142.4L198.6 143.8L209.6 145.6L220.0 147.5L229.5 149.8L238.1 152.2L245.5 154.8L251.6 157.5L256.4 160.4L259.8 163.3L261.7 166.3L262.1 169.3L261.0 172.3L258.5 175.3L254.6 178.1L249.5 180.8L243.2 183.4L235.9 185.9L227.8 188.1L218.9 190.1L209.5 191.9L199.8 193.5L190.0 194.9L180.1 196.0L170.5 196.9L161.3 197.6L152.7 198.1L144.8 198.4L137.7 198.6L131.6 198.6L126.5 198.5L122.6 198.3L119.8 198.0L118.3 197.8L117.9 197.5L118.7 197.2L120.7 197.0L123.8 196.9L127.8 196.8L132.8 196.9L138.5 197.2L144.9 197.5L151.8 198.1L159.0 198.8L166.5 199.8L174.0 200.9L181.4 202.1L188.6 203.6L195.4 205.2L201.8 207.0L207.5 208.9L212.5 211.0L216.7 213.1L220.1 215.3L222.5 217.6L224.0 220.0L224.6 222.3L224.2 224.7L222.9 227.0L220.7 229.2L217.7 231.4L213.9 233.6L209.5 235.6L204.5 237.5L199.0 239.2L193.2 240.9L187.2 242.4L181.0 243.7L174.9 245.0L168.8 246.0L163.0 247.0L157.5 247.8L152.4 248.5L147.8 249.1L143.8 249.7L140.4 250.1L137.7 250.5L135.6 250.9L134.3 251.3L133.7 251.6L133.7 252.0L134.4 252.3L135.7 252.8L137.7 253.3L140.1 253.8L142.9 254.4L146.1 255.2L149.7 256.0L153.4 256.9L157.2 257.9L161.0 259.0L164.8 260.2L168.5 261.5L172.0 262.9L175.2 264.4L178.1 266.0L180.6 267.6L182.7 269.2L184.3 270.9L185.5 272.7L186.2 274.4L186.4 276.2L186.2 277.9L185.5 279.6L184.4 281.3L182.9 283.0L181.1 284.6L178.9 286.2L176.6 287.7L174.1 289.2L171.4 290.5L168.7 291.9L165.9 293.1L163.2 294.3L160.6 295.5L158.1 296.6L155.8 297.6L153.7 298.6L151.8 299.6L150.2 300.5L148.8 301.4L147.8 302.3L147.0 303.2L146.5 304.1L146.3 305.0L146.3 305.9L146.6 306.8L147.0 307.7L147.6 308.7L148.4 309.7L149.3 310.7L150.3 311.8L151.3 312.9L152.3 314.0L153.3 315.2L154.3 316.4L155.2 317.6L156.1 318.8" pathLength="1000" /></svg>
-                            <button class="btn" type="submit">Get my free design</button>
-                        </div>
-                        <p class="form-status" role="status" aria-live="polite"></p>
-                    </form>
-                    <p class="tw-text-sm tw-text-gray-700">
-                        The design covers your homepage, with no obligation.
-                    </p>
-                </div>
-            </section>
         </main>
 
         <footer class="site-footer">
@@ -651,8 +666,8 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
                     <a href="#co-ziskate" class="footer-link">What you get</a>
                     <a href="#jak-to-probiha" class="footer-link">How we work</a>
                     <a href="#ceny" class="footer-link">Packages</a>
-                    <a href="#otazky" class="footer-link">Common questions</a>
                     <a href="#navrh" class="footer-link">Free design</a>
+                    <a href="#otazky" class="footer-link">Frequently asked questions</a>
                 </nav>
                 <div>
                     <h2>Contact</h2>

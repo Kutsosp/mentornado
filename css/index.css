@@ -1399,6 +1399,27 @@ body > header.is-stuck::before {
 }
 
 /* Four trust signals right under the prices */
+/* Monthly care closes each plan: what we do comes first, its price last and small */
+.plan-care {
+    margin-top: 1.3rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid #dcdefa;
+}
+
+.plan-care h4 {
+    font-weight: 600;
+    color: #141414;
+}
+
+.plan .plan-care ul {
+    margin-top: 0.6rem;
+}
+
+.plan-care p {
+    margin-top: 0.8rem;
+    font-size: max(0.875rem, 12px);
+}
+
 .signals {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1460,23 +1481,40 @@ body > header.is-stuck::before {
 }
 
 /* The two side plans share their rows, so title, price and button line up whatever the length of the texts.
-   Rows: the 8 parts of a side plan, then the rest of the taller middle plan. */
+   Rows: the 9 parts of a side plan, then the rest of the taller middle plan. */
 @media (min-width: 900px) {
     @supports (grid-template-rows: subgrid) {
         .plans {
-            grid-template-rows: repeat(8, auto) 1fr;
+            grid-template-rows: repeat(9, auto) 1fr;
             row-gap: 0;
         }
 
-        .plan:not(.plan-main) {
+        .plans > .plan:not(.plan-main) {
             display: grid;
-            grid-row: 1 / span 8;
+            grid-row: 1 / span 9;
             grid-template-rows: subgrid;
             grid-template-columns: minmax(0, 1fr);
             align-items: start;
         }
 
-        .plan-main {
+        /* a plan with one price line leaves the row of the second one empty */
+        .plan:not(.plan-main) > .btn {
+            grid-row: 6;
+        }
+
+        .plan:not(.plan-main) > ul {
+            grid-row: 7;
+        }
+
+        .plan:not(.plan-main) > .plan-small {
+            grid-row: 8;
+        }
+
+        .plan:not(.plan-main) > .plan-care {
+            grid-row: 9;
+        }
+
+        .plans > .plan-main {
             grid-row: 1 / -1;
         }
 
@@ -1488,7 +1526,7 @@ body > header.is-stuck::before {
             grid-column: 2;
         }
 
-        .plans > .plan:last-child {
+        .plans > .plan-main ~ .plan {
             grid-column: 3;
         }
     }
