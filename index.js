@@ -122,6 +122,7 @@ if (window.gsap && heroCta) {
 
 // Preview request form. Set data-endpoint on the form to the address that should receive the requests.
 const previewForm = document.getElementById("preview-form")
+let playTabIcon = () => {} // set in the motion part below
 previewForm.addEventListener("submit", async (e) => {
     e.preventDefault()
     const status = previewForm.querySelector(".form-status")
@@ -140,6 +141,7 @@ previewForm.addEventListener("submit", async (e) => {
         const response = await fetch(previewForm.dataset.endpoint, { method: "POST", body: new FormData(previewForm) })
         if (!response.ok) throw new Error(response.status)
         previewForm.classList.add("is-sent")
+        playTabIcon()
         say(inLang("Už to roztáčíme. Návrh vám pošleme e-mailem do 1 pracovního dne.", "It is spinning. We will email you the design within 1 working day."), "done")
     } catch {
         say(inLang("Odeslání se nepovedlo. Zkuste to prosím znovu.", "Sending failed. Please try again."), "error")
@@ -394,8 +396,7 @@ if (window.gsap && window.ScrollTrigger && !reduceMotion) {
 
     // The logo's own line, turned around its axis. Every point keeps its height and distance from the axis,
     // so after each full turn the line is exactly the drawn logo again.
-    const spinLogoLine = (path, target) => {
-        const drawn = path.getAttribute("d")
+    const logoLineTurner = (path) => {
         const total = path.getTotalLength()
         const count = 220
         const pts = Array.from({ length: count + 1 }, (_, i) => path.getPointAtLength((total * i) / count))
@@ -423,21 +424,23 @@ if (window.gsap && window.ScrollTrigger && !reduceMotion) {
             const angle = Math.PI * (sweep + 1) + Math.acos(sweep % 2 ? across : -across)
             return { x: p.x, y: p.y, radius, angle }
         })
+        return (turn) =>
+            "M" +
+            points
+                .map(({ x, y, radius, angle }) => {
+                    const a = angle + turn
+                    const dx = radius * (Math.cos(a) - Math.cos(angle))
+                    const dy = radius * 0.17 * (Math.sin(a) - Math.sin(angle))
+                    return (x + dx).toFixed(1) + " " + (y + dy).toFixed(1)
+                })
+                .join("L")
+    }
+    const spinLogoLine = (path, target) => {
+        const drawn = path.getAttribute("d")
+        const turned = logoLineTurner(path)
         const state = { turn: 0 }
         let goal = 0
-        const redraw = () =>
-            path.setAttribute(
-                "d",
-                "M" +
-                    points
-                        .map(({ x, y, radius, angle }) => {
-                            const a = angle + state.turn
-                            const dx = radius * (Math.cos(a) - Math.cos(angle))
-                            const dy = radius * 0.17 * (Math.sin(a) - Math.sin(angle))
-                            return (x + dx).toFixed(1) + " " + (y + dy).toFixed(1)
-                        })
-                        .join("L")
-            )
+        const redraw = () => path.setAttribute("d", turned(state.turn))
         target.addEventListener("pointerenter", () => {
             goal = Math.PI * 2 * (Math.round(state.turn / (Math.PI * 2)) - 3)
             gsap.to(state, {
@@ -470,6 +473,47 @@ if (window.gsap && window.ScrollTrigger && !reduceMotion) {
                 })
                 .catch(() => {}) // the image stays
         }
+
+        // Tab icon: one slow turn after the page loads and after the form is sent. Chrome repaints a tab about every 200 ms at most,
+        // so the turn is 8 separate icons, 240 ms apart. The last one is the normal icon file again.
+        let iconBusy = false
+        const spinTabIcon = async () => {
+            if (iconBusy) return
+            let icon = document.querySelector('link[rel="icon"]')
+            const line = document.querySelector(".btn-tornado path") // the same line as in the icon
+            if (!icon || !line) return
+            iconBusy = true
+            const file = icon.getAttribute("href")
+            const drawing = await fetch(icon.href)
+                .then((r) => (r.ok ? r.text() : ""))
+                .catch(() => "")
+            if (!drawing) return (iconBusy = false) // the icon stays still
+            const turned = logoLineTurner(line)
+            const show = (href) => {
+                const next = icon.cloneNode()
+                next.setAttribute("href", href)
+                icon.replaceWith(next)
+                icon = next
+            }
+            let step = 0
+            const timer = setInterval(() => {
+                step++
+                if (step < 8) {
+                    const svg = drawing.replace(/ d="[^"]*"/, ` d="${turned((-Math.PI * step) / 4)}"`)
+                    return show("data:image/svg+xml," + encodeURIComponent(svg))
+                }
+                clearInterval(timer)
+                show(file)
+                iconBusy = false
+            }, 240)
+        }
+        // In a background tab it waits until the page is looked at
+        playTabIcon = () => {
+            if (document.hidden) document.addEventListener("visibilitychange", playTabIcon, { once: true })
+            else spinTabIcon()
+        }
+        if (document.readyState === "complete") playTabIcon()
+        else window.addEventListener("load", playTabIcon, { once: true })
     }
 
     // "Jak to probíhá": scrolling draws the tornado, and each deliverable appears when the line reaches its peak.
