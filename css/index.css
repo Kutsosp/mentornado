@@ -1459,6 +1459,41 @@ body > header.is-stuck::before {
     }
 }
 
+/* The two side plans share their rows, so title, price and button line up whatever the length of the texts.
+   Rows: the 8 parts of a side plan, then the rest of the taller middle plan. */
+@media (min-width: 900px) {
+    @supports (grid-template-rows: subgrid) {
+        .plans {
+            grid-template-rows: repeat(8, auto) 1fr;
+            row-gap: 0;
+        }
+
+        .plan:not(.plan-main) {
+            display: grid;
+            grid-row: 1 / span 8;
+            grid-template-rows: subgrid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: start;
+        }
+
+        .plan-main {
+            grid-row: 1 / -1;
+        }
+
+        .plans > .plan:first-child {
+            grid-column: 1;
+        }
+
+        .plans > .plan-main {
+            grid-column: 2;
+        }
+
+        .plans > .plan:last-child {
+            grid-column: 3;
+        }
+    }
+}
+
 @media (max-width: 899px) {
     .plans {
         grid-template-columns: minmax(0, 27rem);

@@ -622,36 +622,29 @@ if (window.gsap && window.ScrollTrigger && !reduceMotion) {
         ScrollTrigger.refresh()
     }
 
-    // "Klidná hlava": the meditating figure floats above its shadow. With the mouse over the card a glow breathes behind it.
+    // "Klidná hlava": with the mouse over its circle, the meditating figure floats above its shadow
     const calmIcon = document.querySelector(".plan-main .plan-icon")
-    if (calmIcon) {
-        const part = (name) => {
-            const el = document.createElement("span")
-            el.className = name
-            el.setAttribute("aria-hidden", "true")
-            calmIcon.prepend(el)
-            return el
+    if (calmIcon && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const shadow = document.createElement("span")
+        shadow.className = "plan-shadow"
+        shadow.setAttribute("aria-hidden", "true")
+        calmIcon.prepend(shadow)
+        const figure = calmIcon.querySelector("svg")
+        const state = { lift: 0 } // 0 sits, 1 is the highest point
+        const place = () => {
+            gsap.set(figure, { y: -1 - 6 * state.lift })
+            gsap.set(shadow, { scaleX: 1 - 0.4 * state.lift, opacity: 0.35 - 0.21 * state.lift })
         }
-        const shadow = part("plan-shadow")
-        const glow = part("plan-glow")
-        const float = gsap.timeline({ repeat: -1, yoyo: true, paused: true, defaults: { duration: 3, ease: "sine.inOut" } })
-            .fromTo(calmIcon.querySelector("svg"), { y: -1 }, { y: -7 }, 0)
-            .to(shadow, { scaleX: 0.6, opacity: 0.14 }, 0)
-        // It rests while the card is off screen
-        new IntersectionObserver(([entry]) => float.paused(!entry.isIntersecting)).observe(calmIcon)
-
-        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-            const card = calmIcon.closest(".plan")
-            card.addEventListener("pointerenter", () => {
-                gsap.killTweensOf(glow)
-                gsap.to(glow, { opacity: 1, scale: 1.1, duration: 1.4, ease: "sine.out" })
-                gsap.to(glow, { opacity: 0.4, scale: 0.95, duration: 3, delay: 1.4, ease: "sine.inOut", repeat: -1, yoyo: true })
-            })
-            card.addEventListener("pointerleave", () => {
-                gsap.killTweensOf(glow)
-                gsap.to(glow, { opacity: 0, scale: 0.85, duration: 0.9, ease: "sine.inOut" })
-            })
-        }
+        place()
+        calmIcon.addEventListener("pointerenter", () => {
+            gsap.killTweensOf(state)
+            gsap.to(state, { lift: 1, duration: 1.4, ease: "sine.inOut", onUpdate: place })
+            gsap.to(state, { lift: 0.35, duration: 2, delay: 1.4, ease: "sine.inOut", repeat: -1, yoyo: true, onUpdate: place })
+        })
+        calmIcon.addEventListener("pointerleave", () => {
+            gsap.killTweensOf(state)
+            gsap.to(state, { lift: 0, duration: 1.2, ease: "sine.inOut", onUpdate: place })
+        })
     }
 
     // Opening a full feature list moves everything below it, so the scroll positions are measured again
