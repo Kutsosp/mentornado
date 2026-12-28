@@ -1304,6 +1304,81 @@ body > header.is-stuck::before {
     color: #141414;
 }
 
+/* Short summary first, the full list opens under it */
+.plan-all {
+    margin-top: 1.1rem;
+    interpolate-size: allow-keywords;
+}
+
+.plan-all::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+
+.plan-all[open]::details-content {
+    height: auto;
+}
+
+.plan-all summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: max-content;
+    max-width: 100%;
+    min-height: 2.75rem;
+    font-weight: 500;
+    color: #4f55c1;
+    cursor: pointer;
+    list-style: none;
+}
+
+.plan-all summary::-webkit-details-marker {
+    display: none;
+}
+
+.plan-all summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.plan-all summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: -0.2rem 0.2rem 0;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform 0.35s ease;
+}
+
+.plan-all[open] summary::after {
+    margin-top: 0.3rem;
+    transform: rotate(225deg);
+}
+
+.plan-all:not([open]) .when-open,
+.plan-all[open] .when-closed {
+    display: none;
+}
+
+.plan-all > ul {
+    margin-top: 0.2rem;
+}
+
+.plan-all > .plan-group:first-of-type {
+    margin-top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .plan-all::details-content,
+    .plan-all summary::after {
+        transition: none;
+    }
+}
+
 /* The lists name every item, grouped under small headings */
 .plan-group {
     margin-top: 1.3rem;

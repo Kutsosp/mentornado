@@ -578,6 +578,11 @@ if (window.gsap && window.ScrollTrigger && !reduceMotion) {
         ScrollTrigger.refresh()
     }
 
+    // Opening a full feature list moves everything below it, so the scroll positions are measured again
+    document.querySelectorAll(".plan-all").forEach((list) =>
+        list.addEventListener("toggle", () => setTimeout(() => ScrollTrigger.refresh(), 400))
+    )
+
     // Lenis: smooth mouse-wheel scrolling, on the same clock as GSAP. Phones keep their own scrolling.
     if (window.Lenis && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
         const lenis = new Lenis({ autoRaf: false, lerp: 0.12, anchors: true })
