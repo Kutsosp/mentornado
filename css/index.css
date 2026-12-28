@@ -1754,31 +1754,24 @@ html.lenis body {
     margin-top: 1.4rem;
 }
 
-/* The main button of the plan to sell glows with the mouse or the keyboard focus on it */
-.plan-main > .btn:focus-visible {
-    box-shadow: 0 0 22px 5px #6f75ffa6;
-    animation: cta-glow 2.4s ease-in-out infinite alternate;
-}
-
-@media (hover: hover) {
-    .plan-main > .btn:hover {
-        box-shadow: 0 0 22px 5px #6f75ffa6;
-        animation: cta-glow 2.4s ease-in-out infinite alternate;
-    }
+/* The main button of the plan to sell pulses with a glow all the time, so it draws the eye when the prices are on screen */
+.plan-main > .btn {
+    box-shadow: 0 0 30px 8px #6f75ffbf;
+    animation: cta-glow 1.4s ease-in-out infinite alternate;
 }
 
 @keyframes cta-glow {
     from {
-        box-shadow: 0 0 14px 2px #6f75ff80;
+        box-shadow: 0 0 6px 0 #6f75ff59;
     }
 
     to {
-        box-shadow: 0 0 30px 8px #6f75ffbf;
+        box-shadow: 0 0 34px 10px #6f75ffcc;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .plan-main > .btn:is(:hover, :focus-visible) {
+    .plan-main > .btn {
         animation: none;
     }
 }
