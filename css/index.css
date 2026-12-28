@@ -623,8 +623,7 @@ main > section:nth-of-type(2) p {
     gap: 0.875rem;
 }
 
-.feature p,
-#jistoty .reveal p {
+.feature p {
     line-height: 1.65;
 }
 
@@ -632,25 +631,14 @@ main > section:nth-of-type(2) p {
     margin-bottom: 0.875rem;
 }
 
-#jistoty > h2 + p,
 #ceny > h2 + p {
     margin-top: 1.25rem;
 }
 
-#jistoty > div,
 #otazky > .faq {
     margin-top: var(--block);
 }
 
-#jistoty > div {
-    max-width: 75rem;
-    gap: 2rem;
-}
-
-#jistoty .reveal {
-    gap: 0.875rem;
-    padding: 2rem 1.75rem;
-}
 
 
 
@@ -1403,6 +1391,51 @@ body > header.is-stuck::before {
     background-color: #4f55c1;
     color: #ffffff;
     font-size: max(0.875rem, 12px);
+}
+
+/* Four trust signals right under the prices */
+.signals {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+    width: 100%;
+    max-width: 72rem;
+    margin-top: 2.75rem;
+}
+
+.signals li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    line-height: 1.45;
+    color: #4b5563;
+}
+
+.signals .ic {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    font-size: 1.35rem;
+    color: #4f55c1;
+}
+
+.signals strong {
+    display: block;
+    font-weight: 600;
+    color: #141414;
+}
+
+@media (max-width: 1023px) {
+    .signals {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 42rem;
+    }
+}
+
+@media (max-width: 599px) {
+    .signals {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+    }
 }
 
 .plans-note {

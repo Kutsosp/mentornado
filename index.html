@@ -4,7 +4,7 @@ Mentornádo landing page.
 Base: Celestial SaaS template, PaulleDemon/awesome-landing-pages (MIT), src/saas/CelestialSaaS.
 Kept from the template: layout, Tailwind classes with the tw- prefix, primary colour #4f55c1, Roboto, header gradient.
 Changed: Czech copy, stock logos and stock testimonials removed (no client proof exists yet),
-"Co máte jisté", "Jak to probíhá" and "Časté otázky" added, newsletter block replaced by the intro call block.
+"Jak to probíhá" and "Časté otázky" added, newsletter block replaced by the intro call block.
 Motion: GSAP 3.13 + ScrollTrigger (js/, self-hosted). Handwritten "30 minut": generated with the Tegaki CLI
 (npx tegaki "30 minut" --font caveat --mode once --size 120 --color "#4f55c1"); its bundled fonts have no Czech diacritics.
 Organic shapes: 8-value border-radius (9elements fancy-border-radius).
@@ -47,7 +47,7 @@ OPEN:
         <link rel="preload" href="./fonts/elsie-swash.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="./fonts/righteous.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="stylesheet" href="./css/tailwind-build.css" />
-        <link rel="stylesheet" href="./css/index.css?v=9" />
+        <link rel="stylesheet" href="./css/index.css?v=10" />
         <script>document.documentElement.classList.add("js")</script>
     </head>
     <body class="tw-flex tw-min-h-[100vh] tw-flex-col tw-bg-[#ffffff] tw-text-[#141414]">
@@ -310,50 +310,12 @@ OPEN:
                 </div>
             </section>
 
-            <section class="tw-mt-5 tw-flex tw-w-full tw-flex-col tw-place-items-center tw-p-6" id="jistoty">
-                <h2 class="tw-text-center tw-text-3xl tw-font-medium tw-text-primary max-md:tw-text-2xl">Co máte jisté</h2>
-                <p class="tw-mt-3 tw-text-center tw-text-gray-700">Podmínky z&nbsp;pravidel spolupráce, která jsou přílohou smlouvy.</p>
-                <div class="tw-mt-8 tw-grid tw-w-full tw-max-w-[70rem] tw-grid-cols-4 tw-gap-6 max-xl:tw-grid-cols-2 max-md:tw-grid-cols-1">
-                    <div class="reveal tw-flex tw-flex-col tw-gap-2 tw-rounded-lg tw-bg-white tw-p-5 tw-shadow-lg">
-                        <svg class="ic tw-text-3xl tw-text-primary" aria-hidden="true"><use href="#i-tag-fill" /></svg>
-                        <h3 class="tw-text-xl tw-font-semibold">Cenu znáte předem</h3>
-                        <p class="tw-text-gray-700">
-                            Když budete potřebovat něco navíc, pošleme vám nejdřív cenu. Začneme, až
-                            ji odsouhlasíte.
-                        </p>
-                    </div>
-                    <div class="reveal tw-flex tw-flex-col tw-gap-2 tw-rounded-lg tw-bg-white tw-p-5 tw-shadow-lg">
-                        <svg class="ic tw-text-3xl tw-text-primary" aria-hidden="true"><use href="#i-arrow-repeat" /></svg>
-                        <h3 class="tw-text-xl tw-font-semibold">2&nbsp;kola úprav v&nbsp;ceně</h3>
-                        <p class="tw-text-gray-700">
-                            U&nbsp;každého výstupu. Naše chyby opravujeme zdarma a&nbsp;do kol úprav se
-                            nepočítají.
-                        </p>
-                    </div>
-                    <div class="reveal tw-flex tw-flex-col tw-gap-2 tw-rounded-lg tw-bg-white tw-p-5 tw-shadow-lg">
-                        <svg class="ic tw-text-3xl tw-text-primary" aria-hidden="true"><use href="#i-key-fill" /></svg>
-                        <h3 class="tw-text-xl tw-font-semibold">Data zůstávají vám</h3>
-                        <p class="tw-text-gray-700">
-                            Rezervace a&nbsp;kontakty máte ve vlastním účtu s&nbsp;vlastním přihlášením. Web vám předáme jako soubory, které nahrajete na jiný hosting.
-                        </p>
-                    </div>
-                    <div class="reveal tw-flex tw-flex-col tw-gap-2 tw-rounded-lg tw-bg-white tw-p-5 tw-shadow-lg">
-                        <svg class="ic tw-text-3xl tw-text-primary" aria-hidden="true"><use href="#i-door-open-fill" /></svg>
-                        <h3 class="tw-text-xl tw-font-semibold">Výpověď 30&nbsp;dnů</h3>
-                        <p class="tw-text-gray-700">
-                            Měsíční péči ukončíte e-mailem. U&nbsp;balíčku Oborová autorita je minimální
-                            doba spolupráce 6&nbsp;měsíců.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
             <section class="tinted tw-mt-16 tw-flex tw-w-full tw-flex-col tw-place-items-center tw-px-6 tw-py-16" id="jak-to-probiha">
                 <div class="story">
                 <div class="story-text">
                 <h2 class="tw-text-center tw-text-3xl tw-font-medium tw-text-primary max-md:tw-text-2xl">Jak to probíhá</h2>
                 <p class="timeline-note">
-                    Začneme návrhem webu zdarma. Když se vám bude líbit, domluvíme si úvodní hovor. Vyplníte krátký dotazník a&nbsp;pošlete nám podklady. Potom každý týden připravíme jeden výstup. Na dalším začneme pracovat, jakmile ho schválíte.
+                    Každý týden dostanete jeden hotový výstup. Začneme návrhem webu zdarma. Když se vám bude líbit, domluvíme si úvodní hovor, vyplníte krátký dotazník a&nbsp;pošlete nám podklady. Na dalším výstupu začneme pracovat, jakmile předchozí schválíte.
                 </p>
                 </div>
                 <div class="story-scene" style="--tip-x: 48.8%; --tip-y: 94.5%">
@@ -510,6 +472,7 @@ OPEN:
                             <li>1&nbsp;hodina drobných úprav</li>
                             <li>Přehled výsledků</li>
                         </ul>
+                        <a href="#navrh" class="btn">Chci klidnou hlavu</a>
                         </details>
                     </div>
                     <div class="reveal plan">
@@ -529,6 +492,24 @@ OPEN:
                         <p class="plan-small">Vždy jen pro jednoho klienta.</p>
                     </div>
                 </div>
+                <ul class="signals">
+                    <li>
+                        <svg class="ic" aria-hidden="true"><use href="#i-window" /></svg>
+                        <p><strong>Návrh do 1&nbsp;pracovního dne</strong> Nová úvodní stránka, zdarma.</p>
+                    </li>
+                    <li>
+                        <svg class="ic" aria-hidden="true"><use href="#i-calendar-check-fill" /></svg>
+                        <p><strong>Každý týden jeden hotový výstup</strong> Vždy víte, co je na řadě.</p>
+                    </li>
+                    <li>
+                        <svg class="ic" aria-hidden="true"><use href="#i-arrow-repeat" /></svg>
+                        <p><strong>2&nbsp;kola úprav u&nbsp;každého výstupu</strong> Vaše připomínky zapracujeme zdarma.</p>
+                    </li>
+                    <li>
+                        <svg class="ic" aria-hidden="true"><use href="#i-tag-fill" /></svg>
+                        <p><strong>Cenu znáte vždy předem</strong> Začneme, až ji odsouhlasíte.</p>
+                    </li>
+                </ul>
                 <p class="plans-note">
                     Ceny jsou bez DPH. Měsíční péče obsahuje hosting a&nbsp;údržbu webu, 1&nbsp;hodinu drobných
                     úprav a&nbsp;přehled výsledků. U&nbsp;balíčků Nezbytná výbava a&nbsp;Klidná hlava stojí
@@ -709,6 +690,6 @@ OPEN:
         <script src="./js/gsap.min.js"></script>
         <script src="./js/ScrollTrigger.min.js"></script>
         <script src="./js/lenis.min.js"></script>
-        <script src="./index.js?v=8"></script>
+        <script src="./index.js?v=9"></script>
     </body>
 </html>
