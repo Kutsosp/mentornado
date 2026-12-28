@@ -2106,6 +2106,15 @@ main > section.letter .letter-author p {
         font-size: min(1em, 3.7vw);
     }
 
+    /* With the degrees the line is too long for a phone: the address moves below the name */
+    .letter-author span {
+        white-space: normal;
+    }
+
+    .letter-author span a {
+        white-space: nowrap;
+    }
+
     .letter-pile::before {
         transform: rotate(0.5deg);
     }
