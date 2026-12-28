@@ -75,7 +75,8 @@ p {
     flex-shrink: 0;
 }
 
-.wordmark img {
+.wordmark img,
+.wordmark svg {
     display: block;
     height: 2.5rem;
     width: auto;
@@ -1174,7 +1175,7 @@ body > header.is-stuck::before {
     pointer-events: none;
 }
 
-/* Branded button: the logo's tornado, redrawn on hover */
+/* Branded button: the logo's tornado. index.js spins it on hover */
 .btn-tornado {
     gap: 0.7rem;
     margin-top: 2.2rem;
@@ -1196,23 +1197,6 @@ body > header.is-stuck::before {
     stroke-width: 17;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-dasharray: 100 110;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .btn-tornado:hover path {
-        animation: draw-tornado 0.9s ease-in-out;
-    }
-}
-
-@keyframes draw-tornado {
-    from {
-        stroke-dashoffset: 101;
-    }
-
-    to {
-        stroke-dashoffset: 0;
-    }
 }
 
 @media (min-width: 375px) and (max-width: 1023px) {
@@ -1236,7 +1220,7 @@ body > header.is-stuck::before {
 .plans {
     display: grid;
     grid-template-columns: 1fr 1.18fr 1fr;
-    align-items: center;
+    align-items: start;
     gap: 1.75rem;
     width: 100%;
     max-width: 72rem;
@@ -1320,6 +1304,17 @@ body > header.is-stuck::before {
     color: #141414;
 }
 
+/* The lists name every item, grouped under small headings */
+.plan-group {
+    margin-top: 1.3rem;
+    font-weight: 600;
+    color: #4f55c1;
+}
+
+.plan .plan-group + ul {
+    margin-top: 0.5rem;
+}
+
 .plan-small {
     margin-top: 0.9rem;
     font-size: max(0.875rem, 12px);
@@ -1342,6 +1337,13 @@ body > header.is-stuck::before {
     line-height: 1.6;
     text-align: center;
     color: #4b5563;
+}
+
+/* the main plan is much longer, so all three start near the top */
+@media (min-width: 900px) {
+    .plan:not(.plan-main) {
+        margin-top: 2.5rem;
+    }
 }
 
 @media (max-width: 899px) {

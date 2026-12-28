@@ -392,6 +392,86 @@ if (window.gsap && window.ScrollTrigger && !reduceMotion) {
         }
     })
 
+    // The logo's own line, turned around its axis. Every point keeps its height and distance from the axis,
+    // so after each full turn the line is exactly the drawn logo again.
+    const spinLogoLine = (path, target) => {
+        const drawn = path.getAttribute("d")
+        const total = path.getTotalLength()
+        const count = 220
+        const pts = Array.from({ length: count + 1 }, (_, i) => path.getPointAtLength((total * i) / count))
+        // Where the line reaches its left and right edges: the outline of the funnel
+        const edges = [0]
+        for (let i = 1; i < count; i++) {
+            if ((pts[i].x - pts[i - 1].x) * (pts[i + 1].x - pts[i].x) < 0) edges.push(i)
+        }
+        const outline = (side) => {
+            const own = edges.filter((_, n) => n % 2 === side)
+            return (i) => {
+                const next = own.findIndex((e) => e >= i)
+                if (next === 0) return pts[own[0]].x
+                if (next < 0) return pts[own[own.length - 1]].x
+                const [a, b] = [own[next - 1], own[next]]
+                return pts[a].x + ((pts[b].x - pts[a].x) * (i - a)) / (b - a)
+            }
+        }
+        const left = outline(0)
+        const right = outline(1)
+        const points = pts.map((p, i) => {
+            const sweep = edges.filter((e) => e <= i).length - 1
+            const radius = Math.max((right(i) - left(i)) / 2, 1)
+            const across = Math.max(-1, Math.min(1, (p.x - (left(i) + right(i)) / 2) / radius))
+            const angle = Math.PI * (sweep + 1) + Math.acos(sweep % 2 ? across : -across)
+            return { x: p.x, y: p.y, radius, angle }
+        })
+        const state = { turn: 0 }
+        let goal = 0
+        const redraw = () =>
+            path.setAttribute(
+                "d",
+                "M" +
+                    points
+                        .map(({ x, y, radius, angle }) => {
+                            const a = angle + state.turn
+                            const dx = radius * (Math.cos(a) - Math.cos(angle))
+                            const dy = radius * 0.17 * (Math.sin(a) - Math.sin(angle))
+                            return (x + dx).toFixed(1) + " " + (y + dy).toFixed(1)
+                        })
+                        .join("L")
+            )
+        target.addEventListener("pointerenter", () => {
+            goal = Math.PI * 2 * (Math.round(state.turn / (Math.PI * 2)) - 3)
+            gsap.to(state, {
+                turn: goal,
+                duration: 2.2,
+                ease: "power3.out",
+                overwrite: true,
+                onUpdate: redraw,
+                onComplete: () => path.setAttribute("d", drawn),
+            })
+        })
+    }
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.querySelectorAll(".btn-tornado").forEach((btn) => spinLogoLine(btn.querySelector("path"), btn))
+
+        // The header logo is an image. Its drawing goes into the page so that the line can move.
+        const logo = document.querySelector("header .wordmark")
+        const picture = logo && logo.querySelector("img")
+        if (picture) {
+            fetch(picture.src)
+                .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+                .then((text) => {
+                    const svg = document.importNode(new DOMParser().parseFromString(text, "image/svg+xml").documentElement, true)
+                    const line = svg.querySelector("g[mask] path")
+                    if (!line) return
+                    svg.querySelector("title")?.remove() // the link has its own label
+                    svg.setAttribute("aria-hidden", "true")
+                    picture.replaceWith(svg)
+                    spinLogoLine(line, logo)
+                })
+                .catch(() => {}) // the image stays
+        }
+    }
+
     // "Jak to probíhá": scrolling draws the tornado, and each deliverable appears when the line reaches its peak.
     // Desktop: the section is pinned while this happens. Phones: it draws while the tall version scrolls past.
     const timeline = document.querySelector("[data-timeline]")
