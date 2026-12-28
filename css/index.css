@@ -1689,30 +1689,9 @@ html.lenis body {
     fill: #4f55c1;
 }
 
-/* The figure floats above a shadow and glows on hover (index.js adds both parts) */
-.plan-icon:has(.plan-glow) {
+/* The figure floats above this shadow on hover (index.js adds it) */
+.plan-icon {
     position: relative;
-    background: none;
-    isolation: isolate;
-}
-
-.plan-icon:has(.plan-glow)::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background-color: #e9eafc;
-}
-
-.plan-glow {
-    position: absolute;
-    inset: -0.9rem;
-    z-index: -2;
-    border-radius: 50%;
-    background: radial-gradient(circle, #6f75ff88 35%, #6f75ff00 70%);
-    opacity: 0;
-    transform: scale(0.85);
 }
 
 .plan-shadow {
@@ -1773,6 +1752,35 @@ html.lenis body {
 
 .plan-main .btn {
     margin-top: 1.4rem;
+}
+
+/* The main button of the plan to sell glows with the mouse or the keyboard focus on it */
+.plan-main > .btn:focus-visible {
+    box-shadow: 0 0 22px 5px #6f75ffa6;
+    animation: cta-glow 2.4s ease-in-out infinite alternate;
+}
+
+@media (hover: hover) {
+    .plan-main > .btn:hover {
+        box-shadow: 0 0 22px 5px #6f75ffa6;
+        animation: cta-glow 2.4s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes cta-glow {
+    from {
+        box-shadow: 0 0 14px 2px #6f75ff80;
+    }
+
+    to {
+        box-shadow: 0 0 30px 8px #6f75ffbf;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .plan-main > .btn:is(:hover, :focus-visible) {
+        animation: none;
+    }
 }
 
 /* Invisible button over the hero photo: a click stops or plays the notifications (index.js) */
@@ -2095,4 +2103,76 @@ main > section.letter .letter-author p {
 .term-card:not(.is-open) {
     opacity: 0;
     visibility: hidden;
+}
+
+/* Footer */
+.site-footer {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 0 1.5rem 2rem;
+    color: #0d0d0d;
+}
+
+.site-footer .footer-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: 4rem 3.5rem;
+    border-top: 1px solid #e3e5f5;
+}
+
+.site-footer .footer-main > * {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.site-footer .footer-brand p {
+    max-width: 20rem;
+    line-height: 1.6;
+    color: #374151;
+}
+
+.site-footer h2 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.site-footer address {
+    font-style: normal;
+    line-height: 1.75;
+}
+
+.site-footer .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e3e5f5;
+    font-size: 0.875rem;
+    color: #374151;
+}
+
+@media (min-width: 640px) {
+    .site-footer .footer-main {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-footer {
+        padding-inline: 2.5rem;
+    }
+
+    .site-footer .footer-main {
+        grid-template-columns: 1.7fr 1fr 1.1fr 1.3fr;
+    }
+
+    .site-footer .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 2rem;
+    }
 }

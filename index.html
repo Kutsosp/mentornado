@@ -14,7 +14,7 @@ and from the two earlier landing pages in this project (site/, site-landing-page
 
 OPEN:
 - Preview form: form#preview-form in section #navrh. data-endpoint is empty, so nothing is sent yet; index.js says so to the visitor.
-- Footer has no IČO, e-mail or privacy link; none is known yet.
+- Footer has no privacy link: the page does not exist yet. It is needed before the form is connected.
 - English version: en/index.html. Text, price and term changes go into both files.
 - Rebuild CSS after changing classes: npx tailwindcss@3.4.4 -c tailwind.config.js -i css/tailwind.css -o css/tailwind-build.css --minify
 -->
@@ -47,7 +47,7 @@ OPEN:
         <link rel="preload" href="./fonts/elsie-swash.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="./fonts/righteous.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="stylesheet" href="./css/tailwind-build.css" />
-        <link rel="stylesheet" href="./css/index.css?v=12" />
+        <link rel="stylesheet" href="./css/index.css?v=13" />
         <script>document.documentElement.classList.add("js")</script>
     </head>
     <body class="tw-flex tw-min-h-[100vh] tw-flex-col tw-bg-[#ffffff] tw-text-[#141414]">
@@ -390,7 +390,7 @@ OPEN:
                         <p class="plan-price">18&nbsp;000&nbsp;Kč</p>
                         <p class="plan-line">jednorázově</p>
                         <p class="plan-line">Měsíční péče 2&nbsp;000&nbsp;Kč</p>
-                        <a href="#navrh" class="btn btn-soft">Chci to roztočit</a>
+                        <a href="#navrh" class="btn btn-soft">Chci začít</a>
                         <ul class="plain">
                             <li>5&nbsp;stránek na míru z&nbsp;připravené šablony</li>
                             <li><button type="button" class="term" data-term="Nástroj od Googlu, který ukazuje, kolik lidí na váš web přišlo, odkud a&nbsp;co si prohlédli.">Google Analytics</button></li>
@@ -481,7 +481,7 @@ OPEN:
                         <p class="plan-price">55&nbsp;900&nbsp;Kč</p>
                         <p class="plan-line">jednorázově</p>
                         <p class="plan-line">a&nbsp;29&nbsp;900&nbsp;Kč měsíčně, nejméně 6&nbsp;měsíců</p>
-                        <a href="#navrh" class="btn btn-soft">Chci to roztočit</a>
+                        <a href="#navrh" class="btn btn-soft">Chci začít</a>
                         <ul class="plain">
                             <li>Vše z&nbsp;balíčku Klidná hlava</li>
                             <li>Analýza klíčových slov</li>
@@ -667,29 +667,44 @@ OPEN:
             </section>
         </main>
 
-        <footer
-            class="tw-mt-auto tw-flex tw-w-full tw-place-content-around tw-gap-8 tw-p-[5%] tw-px-[10%] tw-text-black max-md:tw-flex-col max-md:tw-px-6"
-        >
-            <div class="tw-flex tw-flex-col tw-gap-3">
-                <a class="wordmark" href="#"><img src="./assets/logo.svg" alt="Mentornádo" width="860" height="186" /></a>
-                <p>Web a&nbsp;systém na získávání klientů pro terapeuty, kouče a&nbsp;mentory.</p>
-                <p>Mentornádo provozuje Peter Kutsos.</p>
-                <p class="tw-text-sm tw-text-gray-700">Fotografie: Brooke Cagle, Unsplash.</p>
+        <footer class="site-footer">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a class="wordmark" href="#"><img src="./assets/logo.svg" alt="Mentornádo" width="860" height="186" /></a>
+                    <p>Web a&nbsp;systém na získávání klientů pro terapeuty, kouče a&nbsp;mentory.</p>
+                </div>
+                <nav aria-label="Patička">
+                    <h2>Na stránce</h2>
+                    <a href="#co-ziskate" class="footer-link">Co získáte</a>
+                    <a href="#jak-to-probiha" class="footer-link">Jak to probíhá</a>
+                    <a href="#ceny" class="footer-link">Ceny</a>
+                    <a href="#otazky" class="footer-link">Časté otázky</a>
+                    <a href="#navrh" class="footer-link">Návrh zdarma</a>
+                </nav>
+                <div>
+                    <h2>Kontakt</h2>
+                    <a href="mailto:peter@mentornado.cz" class="footer-link">peter@mentornado.cz</a>
+                </div>
+                <div>
+                    <h2>Provozovatel</h2>
+                    <address>
+                        Peter Kutsos<br />
+                        Na Vysočanských vinicích&nbsp;10<br />
+                        190&nbsp;00 Praha&nbsp;9<br />
+                        IČO: 22489959
+                    </address>
+                </div>
             </div>
-
-            <nav class="tw-flex tw-flex-col tw-gap-3" aria-label="Patička">
-                <h2 class="tw-text-xl tw-font-semibold">Na stránce</h2>
-                <a href="#co-ziskate" class="footer-link">Co získáte</a>
-                <a href="#jak-to-probiha" class="footer-link">Jak to probíhá</a>
-                <a href="#ceny" class="footer-link">Ceny</a>
-                <a href="#otazky" class="footer-link">Časté otázky</a>
-                <a href="#navrh" class="footer-link">Návrh zdarma</a>
-            </nav>
+            <div class="footer-bottom">
+                <p>© 2026 Mentornádo</p>
+                <p>Fyzická osoba zapsaná v&nbsp;živnostenském rejstříku.</p>
+                <p>Fotografie: Brooke Cagle, Unsplash</p>
+            </div>
         </footer>
 
         <script src="./js/gsap.min.js"></script>
         <script src="./js/ScrollTrigger.min.js"></script>
         <script src="./js/lenis.min.js"></script>
-        <script src="./index.js?v=10"></script>
+        <script src="./index.js?v=11"></script>
     </body>
 </html>

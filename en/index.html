@@ -34,7 +34,7 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
         <link rel="preload" href="../fonts/elsie-swash.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="../fonts/righteous.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="stylesheet" href="../css/tailwind-build.css" />
-        <link rel="stylesheet" href="../css/index.css?v=12" />
+        <link rel="stylesheet" href="../css/index.css?v=13" />
         <script>document.documentElement.classList.add("js")</script>
     </head>
     <body class="tw-flex tw-min-h-[100vh] tw-flex-col tw-bg-[#ffffff] tw-text-[#141414]">
@@ -375,7 +375,7 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
                         <p class="plan-price">CZK&nbsp;18,000</p>
                         <p class="plan-line">one-off</p>
                         <p class="plan-line">Monthly care CZK&nbsp;2,000</p>
-                        <a href="#navrh" class="btn btn-soft">Give it a spin</a>
+                        <a href="#navrh" class="btn btn-soft">Start now</a>
                         <ul class="plain">
                             <li>5&nbsp;tailored pages from a ready-made template</li>
                             <li><button type="button" class="term" data-term="A Google tool that shows how many people came to your website, where from and what they looked at.">Google Analytics</button></li>
@@ -466,7 +466,7 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
                         <p class="plan-price">CZK&nbsp;55,900</p>
                         <p class="plan-line">one-off</p>
                         <p class="plan-line">plus CZK&nbsp;29,900 a month, 6&nbsp;months minimum</p>
-                        <a href="#navrh" class="btn btn-soft">Give it a spin</a>
+                        <a href="#navrh" class="btn btn-soft">Start now</a>
                         <ul class="plain">
                             <li>Everything in Peace of Mind</li>
                             <li>Keyword analysis</li>
@@ -640,29 +640,44 @@ Handwritten words: npx tegaki "free" --font caveat --mode once --size 120 --colo
             </section>
         </main>
 
-        <footer
-            class="tw-mt-auto tw-flex tw-w-full tw-place-content-around tw-gap-8 tw-p-[5%] tw-px-[10%] tw-text-black max-md:tw-flex-col max-md:tw-px-6"
-        >
-            <div class="tw-flex tw-flex-col tw-gap-3">
-                <a class="wordmark" href="#"><img src="../assets/logo-en.svg" alt="Mentornado" width="860" height="186" /></a>
-                <p>Websites and client booking systems for therapists, coaches and mentors.</p>
-                <p>Mentornado is run by Peter Kutsos.</p>
-                <p class="tw-text-sm tw-text-gray-700">Photo: Brooke Cagle, Unsplash.</p>
+        <footer class="site-footer">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a class="wordmark" href="#"><img src="../assets/logo-en.svg" alt="Mentornado" width="860" height="186" /></a>
+                    <p>Websites and client booking systems for therapists, coaches and mentors.</p>
+                </div>
+                <nav aria-label="Footer">
+                    <h2>On this page</h2>
+                    <a href="#co-ziskate" class="footer-link">What you get</a>
+                    <a href="#jak-to-probiha" class="footer-link">How it works</a>
+                    <a href="#ceny" class="footer-link">Prices</a>
+                    <a href="#otazky" class="footer-link">Common questions</a>
+                    <a href="#navrh" class="footer-link">Free design</a>
+                </nav>
+                <div>
+                    <h2>Contact</h2>
+                    <a href="mailto:peter@mentornado.cz" class="footer-link">peter@mentornado.cz</a>
+                </div>
+                <div>
+                    <h2>Operator</h2>
+                    <address>
+                        Peter Kutsos<br />
+                        Na Vysočanských vinicích&nbsp;10<br />
+                        190&nbsp;00 Prague&nbsp;9, Czech Republic<br />
+                        Company ID (IČO): 22489959
+                    </address>
+                </div>
             </div>
-
-            <nav class="tw-flex tw-flex-col tw-gap-3" aria-label="Footer">
-                <h2 class="tw-text-xl tw-font-semibold">On this page</h2>
-                <a href="#co-ziskate" class="footer-link">What you get</a>
-                <a href="#jak-to-probiha" class="footer-link">How it works</a>
-                <a href="#ceny" class="footer-link">Prices</a>
-                <a href="#otazky" class="footer-link">Common questions</a>
-                <a href="#navrh" class="footer-link">Free design</a>
-            </nav>
+            <div class="footer-bottom">
+                <p>© 2026 Mentornado</p>
+                <p>Sole trader registered in the Czech Trade Register.</p>
+                <p>Photo: Brooke Cagle, Unsplash</p>
+            </div>
         </footer>
 
         <script src="../js/gsap.min.js"></script>
         <script src="../js/ScrollTrigger.min.js"></script>
         <script src="../js/lenis.min.js"></script>
-        <script src="../index.js?v=10"></script>
+        <script src="../index.js?v=11"></script>
     </body>
 </html>
